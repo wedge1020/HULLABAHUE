@@ -1,8 +1,12 @@
 # HULLABAHUE
 
-A falling-pair color game for the [Vircon32](https://www.vircon32.com) fantasy console, written in Lua with v32lua, music by V32SYNTH. Pairs of cut gems fall into a tank. Three of a color burst, the burst splashes its color over the gems beside it, and with luck they burst too.
+A  falling-pair color  game for  the [Vircon32](https://www.vircon32.com)
+fantasy console, written in Lua with  v32lua, music by V32SYNTH. Pairs of
+cut gems fall into a tank. Three of a color burst, the burst splashes its
+color over the gems beside it, and with luck they burst too.
 
-Version 0.3. English, Spanish and French: the first start asks, and OPTIONS changes it.
+Version 20261219-dev. English, Spanish and  French: the first start asks,
+and OPTIONS changes it.
 
 ## The rules
 
@@ -13,9 +17,12 @@ Version 0.3. English, Spanish and French: the first start asks, and OPTIONS chan
 5. **Glass** has no color yet. It takes the color of the first burst beside it.
 6. **Ink** takes no color. Only a star can clear it.
 
-Inside there is one rule: a gem is a set of basic colors (1 red, 2 yellow, 4 blue), a splash adds to the set, and 7 is a star.
+Inside there  is one  rule: a  gem is  a set  of basic  colors (1  red, 2
+yellow, 4 blue), a splash adds to the set, and 7 is a star.
 
-Every color has its own shape (red round, yellow triangle, blue square, orange hexagon, green triangle on its tip, purple diamond shape), so the game does not depend on telling colors apart.
+Every color has  its own shape (red round, yellow  triangle, blue square,
+orange hexagon, green triangle on its  tip, purple diamond shape), so the
+game does not depend on telling colors apart.
 
 | | |
 |---|---|
@@ -25,9 +32,14 @@ Every color has its own shape (red round, yellow triangle, blue square, orange h
 | X | in a puzzle: start the board again |
 | START | pause |
 
-While a pair falls, its outline shows where it will land, the gems that would burst blink, and the gems that would change show a spot of their new color. OPTIONS can turn this off (Preview), and has RELAXED, where nothing falls until you press down or up.
+While a pair falls,  its outline shows where it will  land, the gems that
+would burst blink,  and the gems that  would change show a  spot of their
+new color.  OPTIONS can turn this  off (Preview), and has  RELAXED, where
+nothing falls until you press down or up.
 
-The pause menu also picks the music: AUTOMATIC gives each level its own song, any other choice stays until it is changed back (it is saved on the memory card).
+The pause menu  also picks the music: AUTOMATIC gives  each level its own
+song, any other choice stays until it is changed back (it is saved on the
+memory card).
 
 ## Modes
 
@@ -50,7 +62,11 @@ The pause menu also picks the music: AUTOMATIC gives each level its own song, an
     make          # bin/hullabahue.v32
     make plain    # bin/hullabahue-plain.v32, without v32opt
 
-Needs v32lua 20261219-dev or newer (the soft waves `epiano` to `choir` of V32SYNTH, and `cond and x or y` with a float in integer mode), `png2vircon`, `packrom` and `assemble` (or `make ASSEMBLER=v32as`); `make` also needs v32opt 20261214-dev or newer, which takes a few minutes on this program. The textures, texts, songs and boards are already made.
+Needs v32lua 20261219-dev or newer (the soft waves `epiano` to `choir` of
+V32SYNTH,  and  `cond  and  x  or  y` with  a  float  in  integer  mode),
+`png2vircon`,  `packrom`  and  `assemble`  (or  `make  ASSEMBLER=v32as`);
+`make` also needs v32opt 20261214-dev or newer, which takes a few minutes
+on this program. The textures, texts, songs and boards are already made.
 
 ## Change it
 
