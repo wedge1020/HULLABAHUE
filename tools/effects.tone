@@ -1,0 +1,90 @@
+# ---- the band: soft waves in the middle of the keyboard, nothing above e5 ------------
+instrument horn     wave=brass    vol=0.34 adsr=3,10,0.7,8  vibrato=0.10,5,20
+instrument clarinet wave=reed     vol=0.34 adsr=3,0,1,7     vibrato=0.10,5,18
+instrument flute    wave=flute    vol=0.46 adsr=4,0,1,9     vibrato=0.14,5,16
+instrument piano2   wave=epiano   vol=0.52 adsr=0,60,0.15,12
+instrument mallet   wave=marimba  vol=0.52 adsr=0,26,0,10
+instrument piano    wave=epiano   vol=0.24 adsr=0,50,0.25,10
+instrument guitar   wave=triangle vol=0.26 adsr=0,24,0.1,8
+instrument organ    wave=organ    vol=0.15 adsr=2,0,1,5
+instrument strings  wave=strings  vol=0.15 adsr=16,0,1,22   vibrato=0.06,4,24
+instrument choir    wave=choir    vol=0.20 adsr=18,0,1,24   vibrato=0.08,4,20
+instrument bass     wave=epiano   vol=0.78 adsr=0,40,0.55,5
+instrument kick     wave=sine     vol=0.66 adsr=0,8,0,0 slide=-1.5 pitch=c3
+instrument snare    wave=noise    vol=0.16 adsr=0,8,0,0 pitch=d6
+instrument rim      wave=marimba  vol=0.22 adsr=0,4,0,0 pitch=g5
+instrument tom      wave=sine     vol=0.34 adsr=0,10,0,0 slide=-0.6 pitch=g3
+instrument hat      wave=noise    vol=0.06 adsr=0,3,0,0 pitch=f7
+instrument shaker   wave=noise    vol=0.05 adsr=2,5,0,0 pitch=c7
+
+# ---- what the game plays itself: one note a burst, in the key of the song -------------
+instrument chime  wave=marimba vol=0.62 adsr=0,30,0.1,16
+instrument chimeb wave=epiano  vol=0.42 adsr=0,22,0.1,12
+
+# ---- effects ---------------------------------------------------------------------------
+instrument tickb  wave=marimba  vol=0.34 adsr=0,3,0,0
+instrument turnb  wave=epiano   vol=0.32 adsr=0,5,0,0 slide=0.9
+instrument thud   wave=sine     vol=0.70 adsr=0,6,0,0 slide=-1.4
+instrument splat  wave=noise    vol=0.20 adsr=0,11,0,0 slide=-0.7
+instrument shine  wave=flute    vol=0.32 adsr=0,12,0,6
+instrument zap    wave=strings  vol=0.34 adsr=2,30,0,0 slide=-0.8
+instrument airy   wave=noise    vol=0.20 adsr=3,30,0,0 slide=0.4
+instrument deep   wave=sine     vol=0.80 adsr=0,24,0,0 slide=-0.9
+instrument drip   wave=sine     vol=0.42 adsr=0,7,0,0 slide=0.8
+instrument bell   wave=marimba  vol=0.60 adsr=0,30,0.1,18
+instrument buzz   wave=reed     vol=0.34 adsr=0,10,0.4,6
+instrument brass  wave=brass    vol=0.36 adsr=2,9,0.6,8
+instrument low    wave=epiano   vol=0.70 adsr=0,40,0.4,8
+
+sfx move
+1: @tickb o4 l64 g
+end
+sfx turn
+1: @turnb o4 l16 c
+end
+sfx land
+1: @thud o3 l8 c
+end
+sfx tick
+1: @drip o4 l8 e
+end
+sfx pick
+1: @bell o4 l16 f a >c f4
+end
+sfx burst
+1: @splat o5 l8 a
+end
+sfx paint
+1: @shine o5 l48 c e g >c
+end
+sfx star
+1: @zap o5 l2 g
+2: @airy o5 l2 c
+3: @deep o3 l2 c
+end
+sfx clink
+1: @bell o5 l32 e c+ e r8
+end
+sfx warn
+1: @buzz o3 l16 a r a r
+end
+sfx win
+1: @bell o4 l16 f a >c f a4
+end
+sfx bad
+1: @buzz o3 l8 e d+ d4
+end
+
+# ---- jingles ------------------------------------------------------------------------------
+song clear tempo=138
+1: @brass o4 l12 q7 c c c f4 a4 >c4 <b-6 >c12 c2.
+2: @bell o4 l12 q7 a a a >c4 f4 a4 g6 g12 a2.
+3: @low o2 l12 c c c f4 >c4 <a4 >c6 c12< f2.
+4: @kick o3 l12 c c c c4 c4 c4 c6 c12 c4 r2
+end
+
+song over tempo=92
+1: @horn o4 l8 a g+ g f+ f2.
+2: @low o2 l4 f e d2.
+3: @choir o4 l4 c c- <b-2.
+end

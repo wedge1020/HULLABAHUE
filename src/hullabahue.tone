@@ -1,0 +1,1366 @@
+# hullabahue.tone -- all music and effects, as notes (V32SYNTH).
+# Written by tools/compose.py (the songs) from melodies and chords, with tools/effects.tone in front.
+# Listen without a cartridge:  v32tone render hullabahue.tone title title.wav
+
+# ---- the band: soft waves in the middle of the keyboard, nothing above e5 ------------
+instrument horn     wave=brass    vol=0.34 adsr=3,10,0.7,8  vibrato=0.10,5,20
+instrument clarinet wave=reed     vol=0.34 adsr=3,0,1,7     vibrato=0.10,5,18
+instrument flute    wave=flute    vol=0.46 adsr=4,0,1,9     vibrato=0.14,5,16
+instrument piano2   wave=epiano   vol=0.52 adsr=0,60,0.15,12
+instrument mallet   wave=marimba  vol=0.52 adsr=0,26,0,10
+instrument piano    wave=epiano   vol=0.24 adsr=0,50,0.25,10
+instrument guitar   wave=triangle vol=0.26 adsr=0,24,0.1,8
+instrument organ    wave=organ    vol=0.15 adsr=2,0,1,5
+instrument strings  wave=strings  vol=0.15 adsr=16,0,1,22   vibrato=0.06,4,24
+instrument choir    wave=choir    vol=0.20 adsr=18,0,1,24   vibrato=0.08,4,20
+instrument bass     wave=epiano   vol=0.78 adsr=0,40,0.55,5
+instrument kick     wave=sine     vol=0.66 adsr=0,8,0,0 slide=-1.5 pitch=c3
+instrument snare    wave=noise    vol=0.16 adsr=0,8,0,0 pitch=d6
+instrument rim      wave=marimba  vol=0.22 adsr=0,4,0,0 pitch=g5
+instrument tom      wave=sine     vol=0.34 adsr=0,10,0,0 slide=-0.6 pitch=g3
+instrument hat      wave=noise    vol=0.06 adsr=0,3,0,0 pitch=f7
+instrument shaker   wave=noise    vol=0.05 adsr=2,5,0,0 pitch=c7
+
+# ---- what the game plays itself: one note a burst, in the key of the song -------------
+instrument chime  wave=marimba vol=0.62 adsr=0,30,0.1,16
+instrument chimeb wave=epiano  vol=0.42 adsr=0,22,0.1,12
+
+# ---- effects ---------------------------------------------------------------------------
+instrument tickb  wave=marimba  vol=0.34 adsr=0,3,0,0
+instrument turnb  wave=epiano   vol=0.32 adsr=0,5,0,0 slide=0.9
+instrument thud   wave=sine     vol=0.70 adsr=0,6,0,0 slide=-1.4
+instrument splat  wave=noise    vol=0.20 adsr=0,11,0,0 slide=-0.7
+instrument shine  wave=flute    vol=0.32 adsr=0,12,0,6
+instrument zap    wave=strings  vol=0.34 adsr=2,30,0,0 slide=-0.8
+instrument airy   wave=noise    vol=0.20 adsr=3,30,0,0 slide=0.4
+instrument deep   wave=sine     vol=0.80 adsr=0,24,0,0 slide=-0.9
+instrument drip   wave=sine     vol=0.42 adsr=0,7,0,0 slide=0.8
+instrument bell   wave=marimba  vol=0.60 adsr=0,30,0.1,18
+instrument buzz   wave=reed     vol=0.34 adsr=0,10,0.4,6
+instrument brass  wave=brass    vol=0.36 adsr=2,9,0.6,8
+instrument low    wave=epiano   vol=0.70 adsr=0,40,0.4,8
+
+sfx move
+1: @tickb o4 l64 g
+end
+sfx turn
+1: @turnb o4 l16 c
+end
+sfx land
+1: @thud o3 l8 c
+end
+sfx tick
+1: @drip o4 l8 e
+end
+sfx pick
+1: @bell o4 l16 f a >c f4
+end
+sfx burst
+1: @splat o5 l8 a
+end
+sfx paint
+1: @shine o5 l48 c e g >c
+end
+sfx star
+1: @zap o5 l2 g
+2: @airy o5 l2 c
+3: @deep o3 l2 c
+end
+sfx clink
+1: @bell o5 l32 e c+ e r8
+end
+sfx warn
+1: @buzz o3 l16 a r a r
+end
+sfx win
+1: @bell o4 l16 f a >c f a4
+end
+sfx bad
+1: @buzz o3 l8 e d+ d4
+end
+
+# ---- jingles ------------------------------------------------------------------------------
+song clear tempo=138
+1: @brass o4 l12 q7 c c c f4 a4 >c4 <b-6 >c12 c2.
+2: @bell o4 l12 q7 a a a >c4 f4 a4 g6 g12 a2.
+3: @low o2 l12 c c c f4 >c4 <a4 >c6 c12< f2.
+4: @kick o3 l12 c c c c4 c4 c4 c6 c12 c4 r2
+end
+
+song over tempo=92
+1: @horn o4 l8 a g+ g f+ f2.
+2: @low o2 l4 f e d2.
+3: @choir o4 l4 c c- <b-2.
+end
+
+# title: 72 bars, 154 s
+song title loop tempo=112
+1: r1 r1 r1 r1
+1: @horn v13 o5 c4 o4 a6 f12 g6 a3 o5 c4 o4 a6 f+12 a2 a+4 g6 d12 f6 g3 a+4 g6 e12 g2
+1: o5 c4 o4 a6 f12 g6 a3 o5 c6 d12 c6 o4 a12 o5 d+4.&d+24 c12 d4.&d24 c12 c+4.&c+24 o4 a+12 a4 g4 f4.&f24 r12
+1: @clarinet o5 c4 o4 a6 f12 g6 a3 o5 c4 o4 a6 f+12 a2 a+4 g6 d12 f6 g3 a+4 g6 e12 g2
+1: o5 c4 o4 a6 f12 g6 a3 o5 c6 d12 c6 o4 a12 o5 d+4.&d+24 c12 d4.&d24 c12 c+4.&c+24 o4 a+12 a4 g4 f4.&f24 r12
+1: @horn o5 d4.&d24 o4 a+12 g4 a+4 o5 c+4.&c+24 o4 a+12 g4 a+4 o5 c4.&c24 o4 a12 f4 a4 o5 c4 o4 a4 f+2
+1: a+4.&a+24 a12 g4 f4 b4.&b24 a12 g2 e6 g12 a+6 o5 d12 c2 r2 o4 c6 d12 e6 g12
+1: @piano2 o5 c4 o4 a6 f12 g6 a3 o5 c4 o4 a6 f+12 a2 a+4 g6 d12 f6 g3 a+4 g6 e12 g2
+1: o5 c4 o4 a6 f12 g6 a3 o5 c6 d12 c6 o4 a12 o5 d+4.&d+24 c12 d4.&d24 c12 c+4.&c+24 o4 a+12 a4 g4 f4.&f24 r12
+1: r1 r1 r1 r1
+1: r1 r1 r1 r1
+1: @flute o5 c4 o4 a6 f12 g6 a3 o5 c4 o4 a6 f+12 a2 a+4 g6 d12 f6 g3 a+4 g6 e12 g2
+1: o5 c4 o4 a6 f12 g6 a3 o5 c6 d12 c6 o4 a12 o5 d+4.&d+24 c12 d4.&d24 c12 c+4.&c+24 o4 a+12 a4 g4 f4.&f24 r12
+1: @clarinet o5 d4.&d24 o4 a+12 g4 a+4 o5 c+4.&c+24 o4 a+12 g4 a+4 o5 c4.&c24 o4 a12 f4 a4 o5 c4 o4 a4 f+2
+1: a+4.&a+24 a12 g4 f4 b4.&b24 a12 g2 e6 g12 a+6 o5 d12 c2 r2 o4 c6 d12 e6 g12
+1: @horn o5 d4 o4 b6 g12 a6 b3 o5 d4 o4 b6 g+12 b2 o5 c4 o4 a6 e12 g6 a3 o5 c4 o4 a6 f+12 a2
+1: o5 d4 o4 b6 g12 a6 b3 o5 d6 e12 d6 o4 b12 o5 f4.&f24 d12 e4.&e24 d12 d+4.&d+24 c12 o4 b4 a4 g4.&g24 r12
+1: @mallet o5 c4 o4 a6 f12 g6 a3 o5 c6 d12 c6 o4 a12 o5 d+4.&d+24 c12 d4.&d24 c12 c+4.&c+24 o4 a+12 a4 g4 f4.&f24 r12
+2: r1 r1 r1 r1
+2: r1 r1 r1 r1
+2: r1 r1 r1 r1
+2: @horn v10 o4 a4 f6 d12 d6 f3 a4 f+6 d12 f+2 g4 d6 o3 a+12 o4 d6 d3 g4 e6 c12 e2
+2: a4 f6 d12 d6 f3 a6 a12 a6 f12 o5 c4.&c24 o4 a12 a+4.&a+24 g12 a+4.&a+24 g12 e4 e4 d4.&d24 r12
+2: @strings v9 d1 c+1 d1 c1
+2: f1 f1 e1 e1
+2: r4. r24 @mallet v6 o5 c4 o4 a12 f6 g12 a4.&a24 o5 c4 o4 a12 f+6 a2 a+4 g12 d6 f12 g4.&g24 a+4 g12 e6 g2
+2: o5 c4 o4 a12 f6 g12 a4.&a24 o5 c12 d6 c12 o4 a6 o5 d+3 c6 d3 c6 c+3 o4 a+6 a4 g4 f3
+2: r1 r1 r1 r2.
+2: r1 r1 r1 r1
+2: @choir v9 d1 c1 f1 e1
+2: d1 d+1 d2 c+2 e2 d2
+2: r4. r24 @piano2 v6 o5 d3 o4 a+6 g4 a+4 o5 c+3 o4 a+6 g4 a+4 o5 c3 o4 a6 f4 a4 o5 c4 o4 a4 f+2
+2: a+3 a6 g4 f4 b3 a6 g2 e12 g6 a+12 o5 d6 c2 r2 o4 c12
+2: @clarinet v10 b4 g6 e12 e6 g3 b4 g+6 e12 g+2 a4 e6 c12 e6 e3 a4 f+6 d12 f+2
+2: b4 g6 e12 e6 g3 b6 b12 b6 g12 o5 d4.&d24 o4 b12 o5 c4.&c24 o4 a12 o5 c4.&c24 o4 a12 f+4 f+4 e4.&e24 r12
+2: r1 r1 r1 r1
+3: @piano v10 o3 a4 r6 a12 r2 a4 r6 a12 r2 a+4 r6 a+12 r2 a+4 r6 a+12 r2
+3: a4 r6 a12 r2 a4 r6 a12 r2 a+4 r6 a+12 r2 a+4 r6 a+12 r2
+3: a4 r6 a12 r2 a4 r6 a12 r2 a+4 r6 a+12 r2 a+4 r6 a+12 r2
+3: @organ a4 r6 a12 r2 a4 r6 a12 r2 a+4 r6 a+12 r2 a+4 r6 a+12 r2
+3: a4 r6 a12 r2 a4 r6 a12 r2 a+4 r6 a+12 r2 a+4 r6 a+12 r2
+3: @piano a+2 a+2 a+2 a+2 a2 a2 a2 a2
+3: a+2 a+2 b2 b2 a+2 a+2 a+2 a+2
+3: r6 @organ a12 r6 a12 r6 a12 r6 a12 r6 a12 r6 a12 r6 a12 r6 a12 r6 a+12 r6 a+12 r6 a+12 r6 a+12 r6 a+12 r6 a+12 r6 a+12 r6 a+12
+3: r6 a12 r6 a12 r6 a12 r6 a12 r6 a12 r6 a12 r6 a12 r6 a12 r6 a+12 r6 a+12 r6 a+12 r6 a+12 r6 a+12 r6 a+12 r6 a12 r6 a12
+3: @mallet v11 a+6 v8 o4 d12 f6 d12 v11 o3 a+6 v8 o4 d12 f6 d12 v11 o3 a+6 v8 o4 c+12 f6 c+12 v11 o3 a+6 v8 o4 c+12 f6 c+12 v11 o3 a6 v8 o4 c12 f6 c12 v11 o3 a6 v8 o4 c12 f6 c12 v11 o3 a6 v8 o4 c12 f+6 c12 v11 o3 a6 v8 o4 c12 f+6 c12
+3: v11 o3 a+6 v8 o4 d12 f6 d12 v11 o3 a+6 v8 o4 d12 f6 d12 v11 o3 b6 v8 o4 d12 f6 d12 v11 o3 b6 v8 o4 d12 f6 d12 v11 o3 a+6 v8 o4 e12 g6 e12 v11 o3 a+6 v8 o4 e12 g6 e12 v11 o3 a+6 v8 o4 e12 g6 e12 v11 o3 a+6 v8 o4 e12 g6 e12
+3: @strings v10 o3 a1 a1 a+1 a+1
+3: a1 a1 a+2 r2 a+2 r2
+3: @piano a+4 r6 a+12 r2 a+4 r6 a+12 r2 a4 r6 a12 r2 a4 r6 a12 r2
+3: a+4 r6 a+12 r2 b4 r6 b12 r2 a+4 r6 a+12 r2 a+4 r6 a+12 r2
+3: b4 r6 b12 r2 b4 r6 b12 r2 o4 c4 r6 c12 r2 c4 r6 c12 r2
+3: o3 b4 r6 b12 r2 b4 r6 b12 r2 o4 c4 r6 c12 r2 c4 r6 c12 r2
+3: @strings o3 a2 a2 a2 a2 a+2 a+2 a+2 a2
+4: @piano v10 o4 c4 r6 c12 r2 c4 r6 c12 r2 d4 r6 d12 r2 e4 r6 e12 r2
+4: c4 r6 c12 r2 c4 r6 c12 r2 d4 r6 d12 r2 e4 r6 e12 r2
+4: c4 r6 c12 r2 c4 r6 c12 r2 d4 r6 d12 r2 e4 r6 e12 r2
+4: @organ c4 r6 c12 r2 c4 r6 c12 r2 d4 r6 d12 r2 e4 r6 e12 r2
+4: c4 r6 c12 r2 c4 r6 c12 r2 d4 r6 d12 r2 e4 r6 e12 r2
+4: @piano d2 d2 c+2 c+2 c2 c2 c2 c2
+4: d2 d2 d2 d2 e2 e2 e2 e2
+4: r6 @organ c12 r6 c12 r6 c12 r6 c12 r6 c12 r6 c12 r6 c12 r6 c12 r6 d12 r6 d12 r6 d12 r6 d12 r6 e12 r6 e12 r6 e12 r6 e12
+4: r6 c12 r6 c12 r6 c12 r6 c12 r6 c12 r6 c12 r6 c12 r6 c12 r6 d12 r6 d12 r6 c+12 r6 c+12 r6 e12 r6 e12 r6 c12 r6 c12
+4: @strings v6 d1 c+1 c1 c1
+4: d1 d1 e1 e1
+4: v10 c1 c1 d1 e1
+4: c1 c1 d2 r2 e2 r2
+4: @piano d4 r6 d12 r2 c+4 r6 c+12 r2 c4 r6 c12 r2 c4 r6 c12 r2
+4: d4 r6 d12 r2 d4 r6 d12 r2 e4 r6 e12 r2 e4 r6 e12 r2
+4: d4 r6 d12 r2 d4 r6 d12 r2 e4 r6 e12 r2 f+4 r6 f+12 r2
+4: d4 r6 d12 r2 d4 r6 d12 r2 e4 r6 e12 r2 f+4 r6 f+12 r2
+4: @strings c2 c2 c2 c2 d2 c+2 e2 c2
+5: @piano v10 o4 f4 r6 f12 r2 f+4 r6 f+12 r2 f4 r6 f12 r2 g4 r6 g12 r2
+5: f4 r6 f12 r2 f+4 r6 f+12 r2 f4 r6 f12 r2 g4 r6 g12 r2
+5: f4 r6 f12 r2 d+4 r6 d+12 r2 f4 r6 f12 r2 g4 r6 g12 r2
+5: @organ f4 r6 f12 r2 f+4 r6 f+12 r2 f4 r6 f12 r2 g4 r6 g12 r2
+5: f4 r6 f12 r2 d+4 r6 d+12 r2 f4 r6 f12 r2 g4 r6 g12 r2
+5: @piano f2 f2 f2 f2 f2 f2 f+2 f+2
+5: f2 f2 f2 f2 g2 g2 g2 g2
+5: r6 @organ f12 r6 f12 r6 f12 r6 f12 r6 f+12 r6 f+12 r6 f+12 r6 f+12 r6 f12 r6 f12 r6 f12 r6 f12 r6 g12 r6 g12 r6 g12 r6 g12
+5: r6 f12 r6 f12 r6 f12 r6 f12 r6 d+12 r6 d+12 r6 d+12 r6 d+12 r6 f12 r6 f12 r6 f12 r6 f12 r6 g12 r6 g12 r6 f12 r6 f12
+5: @strings v6 f1 f1 f1 f+1
+5: f1 f1 g1 g1
+5: v10 f1 f+1 f1 g1
+5: f1 d+1 f2 r2 g2 r2
+5: @piano f4 r6 f12 r2 f4 r6 f12 r2 f4 r6 f12 r2 f+4 r6 f+12 r2
+5: f4 r6 f12 r2 f4 r6 f12 r2 g4 r6 g12 r2 g4 r6 g12 r2
+5: g4 r6 g12 r2 g+4 r6 g+12 r2 g4 r6 g12 r2 a4 r6 a12 r2
+5: g4 r6 g12 r2 f4 r6 f12 r2 g4 r6 g12 r2 a4 r6 a12 r2
+5: @strings f2 f2 d+2 d+2 f2 f2 g2 f2
+6: @bass v13 o2 f2 v10 o3 c2 v13 d2 v10 a2 v13 o2 g2 v10 o3 d2 v13 c2 v10 g2
+6: v13 o2 f4 v11 a4 v13 o3 c4 v11 o2 d+4 v13 o3 d4 v11 f+4 v13 a4 v11 o2 g+4 v13 g4 v11 a+4 v13 o3 d4 v11 o2 b4 v13 o3 c4 v11 e4 v13 g4 v11 e4
+6: v13 o2 f4 v11 a4 v13 o3 c4 v11 o2 e4 v13 f4 v11 a4 v13 o3 c4 v11 o2 a4 v13 a+4 v11 a4 v13 a+4 v11 b4 v13 o3 c4 v11 e4 v13 o2 f4 v11 e4
+6: v13 f4 v11 a4 v13 o3 c4 v11 o2 d+4 v13 o3 d4 v11 f+4 v13 a4 v11 o2 g+4 v13 g4 v11 a+4 v13 o3 d4 v11 o2 b4 v13 o3 c4 v11 e4 v13 g4 v11 e4
+6: v13 o2 f4 v11 a4 v13 o3 c4 v11 o2 e4 v13 f4 v11 a4 v13 o3 c4 v11 o2 a4 v13 a+4 v11 a4 v13 a+4 v11 b4 v13 o3 c4 v11 e4 v13 o2 f4 v11 e4
+6: v13 a+4 v11 o3 d4 v13 f4 v11 o2 a4 v13 a+4 v11 o3 c+4 v13 f4 v11 o2 f+4 v13 f4 v11 a4 v13 o3 c4 v11 o2 d+4 v13 o3 d4 v11 f+4 v13 a4 v11 o2 g+4
+6: v13 g4 v11 a+4 v13 o3 d4 v11 o2 f+4 v13 g4 v11 b4 v13 o3 d4 v11 o2 b4 v13 o3 c4 v11 e4 v13 g4 v11 o2 b4 v13 o3 c4 v11 e4 v13 g4 v11 o2 b4
+6: v13 f2 v10 o3 c2 v13 d2 v10 a2 v13 o2 g2 v10 o3 d2 v13 c2 v10 g2
+6: v13 o2 f2 v10 o3 c2 v13 o2 f2 v10 o3 c2 v13 o2 a+2 v10 o3 f2 v13 c2 v10 c2
+6: v13 o2 a+1 a+1 f1 o3 d1
+6: o2 g1 g1 o3 c1 c1
+6: o2 f2 v10 o3 c2 v13 d2 v10 a2 v13 o2 g2 v10 o3 d2 v13 c2 v10 g2
+6: v13 o2 f2 v10 o3 c2 v13 o2 f2 v10 o3 c2 v13 o2 a+2 v10 o3 f2 v13 c2 v10 c2
+6: v13 o2 a+4 v11 o3 d4 v13 f4 v11 o2 a4 v13 a+4 v11 o3 c+4 v13 f4 v11 o2 f+4 v13 f4 v11 a4 v13 o3 c4 v11 o2 d+4 v13 o3 d4 v11 f+4 v13 a4 v11 o2 g+4
+6: v13 g4 v11 a+4 v13 o3 d4 v11 o2 f+4 v13 g4 v11 b4 v13 o3 d4 v11 o2 b4 v13 o3 c4 v11 e4 v13 g4 v11 o2 b4 v13 o3 c4 v11 e4 v13 g4 v11 o2 b4
+6: v13 g4 v11 b4 v13 o3 d4 v11 o2 f4 v13 e4 v11 g+4 v13 b4 v11 g+4 v13 a4 v11 o3 c4 v13 e4 v11 c+4 v13 d4 v11 f+4 v13 a4 v11 o2 g+4
+6: v13 g4 v11 b4 v13 o3 d4 v11 o2 f+4 v13 g4 v11 b4 v13 o3 d4 v11 o2 b4 v13 o3 c4 v11 o2 b4 v13 o3 c4 v11 c+4 v13 d4 v11 o2 g+4 v13 g4 v11 f+4
+6: v13 f1 f1 a+1 o3 c1
+7: r1 r1 r1 r1
+7: @kick v12 o4 c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12
+7: @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r4 @tom v9 c12 v11 c6 @snare v7 c12
+7: @kick v12 c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12
+7: @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r4 @tom v9 c12 v11 c6 @snare v7 c12
+7: @kick v12 c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12
+7: @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r4 @tom v9 c12 v11 c6 @snare v7 c12
+7: @kick v12 c6 r2 c12 r4 c6 r2 c12 r4 c6 r2 c12 r4 c6 r2 c12 r4
+7: c6 r2 c12 r4 c6 r2 c12 r4 c6 r2 c12 r4 c6 r2 c12 r4
+7: r1 r1 r1 r1
+7: r1 r1 r1 r1
+7: r1 r1 r1 r1
+7: r1 r1 r1 r1
+7: c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12
+7: @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r4 @tom v9 c12 v11 c6 @snare v7 c12
+7: @kick v12 c6 r12 @snare c6 @kick c12 c6 r12 @snare c6 r12 @kick c6 r12 @snare c6 @kick c12 c6 r12 @snare c6 r12 @kick c6 r12 @snare c6 @kick c12 c6 r12 @snare c6 r12 @kick c6 r12 @snare c6 @kick c12 c6 r12 @snare c6 r12
+7: @kick c6 r12 @snare c6 @kick c12 c6 r12 @snare c6 r12 @kick c6 r12 @snare c6 @kick c12 c6 r12 @snare c6 r12 @kick c6 r12 @snare c6 @kick c12 c6 r12 @snare c6 r12 @kick c6 r12 @snare c6 @kick c12 c6 @tom v9 c12 v11 c6 @snare v7 c12
+7: r1 r1 r1 r1
+8: r4 @hat v8 o4 c6 r3 c6 r3 c6 r3 c6 r3 c6 r3 c6 r3 c6 r3 c6 r12
+8: v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12
+8: v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12
+8: v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12
+8: v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12
+8: v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12
+8: v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12
+8: v12 c6 r12 v8 c6 r12 v12 c6 r12 v8 c6 r12 v12 c6 r12 v8 c6 r12 v12 c6 r12 v8 c6 r12 v12 c6 r12 v8 c6 r12 v12 c6 r12 v8 c6 r12 v12 c6 r12 v8 c6 r12 v12 c6 r12 v8 c6 r12
+8: v12 c6 r12 v8 c6 r12 v12 c6 r12 v8 c6 r12 v12 c6 r12 v8 c6 r12 v12 c6 r12 v8 c6 r12 v12 c6 r12 v8 c6 r12 v12 c6 r12 v8 c6 r12 v12 c6 r12 v8 c6 r12 v12 c6 r12 v8 c6 r12
+8: r1 r1 r1 r1
+8: r1 r1 r1 r1
+8: r4 c6 r3 c6 r3 c6 r3 c6 r3 c6 r3 c6 r3 c6 r3 c6 r12
+8: r4 c6 r3 c6 r3 c6 r3 c6 r3 c6 r3 c6 r3 c6 r3 c6 r12
+8: v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12
+8: v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12
+8: v12 c6 v8 c12 c6 c12 v12 c6 v8 c12 c6 c12 v12 c6 v8 c12 c6 c12 v12 c6 v8 c12 c6 c12 v12 c6 v8 c12 c6 c12 v12 c6 v8 c12 c6 c12 v12 c6 v8 c12 c6 c12 v12 c6 v8 c12 c6 c12
+8: v12 c6 v8 c12 c6 c12 v12 c6 v8 c12 c6 c12 v12 c6 v8 c12 c6 c12 v12 c6 v8 c12 c6 c12 v12 c6 v8 c12 c6 c12 v12 c6 v8 c12 c6 c12 v12 c6 v8 c12 c6 c12 v12 c6 v8 c12 c6 c12
+8: r1 r1 r1 r1
+end
+
+# skip: 76 bars, 186 s
+song skip loop tempo=98
+1: r1 r1 r1 r1
+1: @mallet v13 o4 g8 e8 g8 a4. g4 e8 c8 e8 g4. e4 f8 d8 f8 a4. g8 f8 d4 g2.
+1: g8 b8 g8 e4. d4 c8 e8 a8 g4. e4 f4 e8 d8 o3 b4 o4 d4 c2. r4
+1: @flute g8 e8 g8 a4. g4 e8 c8 e8 g4. e4 f8 d8 f8 a4. g8 f8 d4 g2.
+1: g8 b8 g8 e4. d4 c8 e8 a8 g4. e4 f4 e8 d8 o3 b4 o4 d4 c2. r4
+1: @clarinet a4. o5 c8 o4 a4 f4 b4. o5 d8 o4 b4 g4 g4. b8 g4 e4 o5 c4. o4 b8 a2
+1: a8 a8 o5 c4 o4 a4 f4 g8 g8 b4 o5 d2 c4. o4 b8 g4 e4 d2 r2
+1: @mallet a4. o5 c8 o4 a4 f4 b4. o5 d8 o4 b4 g4 g4. b8 g4 e4 o5 c4. o4 b8 a2
+1: a8 a8 o5 c4 o4 a4 f4 g8 g8 b4 o5 d2 c4. o4 b8 g4 e4 d2 r2
+1: r1 r1 r1 r1
+1: r1 r1 r1 r1
+1: @piano2 g8 e8 g8 a4. g4 e8 c8 e8 g4. e4 f8 d8 f8 a4. g8 f8 d4 g2.
+1: g8 b8 g8 e4. d4 c8 e8 a8 g4. e4 f4 e8 d8 o3 b4 o4 d4 c2. r4
+1: @horn a4. o5 c8 o4 a4 f4 b4. o5 d8 o4 b4 g4 g4. b8 g4 e4 o5 c4. o4 b8 a2
+1: a8 a8 o5 c4 o4 a4 f4 g8 g8 b4 o5 d2 c4. o4 b8 g4 e4 d2 r2
+1: @clarinet e8 c+8 e8 f+4. e4 c+8 o3 a8 o4 c+8 e4. c+4 d8 o3 b8 o4 d8 f+4. e8 d8 o3 b4 o4 e2.
+1: e8 g+8 e8 c+4. o3 b4 a8 o4 c+8 f+8 e4. c+4 d4 c+8 o3 b8 g+4 b4 a2. r4
+1: @mallet o4 g8 e8 g8 a4. g4 e8 c8 e8 g4. e4 f8 d8 f8 a4. g8 f8 d4 g2.
+1: g8 b8 g8 e4. d4 c8 e8 a8 g4. e4 f4 e8 d8 o3 b4 o4 d4 c2. r4
+2: r1 r1 r1 r1
+2: r1 r1 r1 r1
+2: r1 r1 r1 r1
+2: r4. @mallet v6 o4 g8 e8 g8 a4. g4 e8 c8 e8 g4. e4 f8 d8 f8 a4. g8 f8 d4 g2.
+2: g8 b8 g8 e4. d4 c8 e8 a8 g4. e4 f4 e8 d8 o3 b4 o4 d4 c2&c8
+2: @strings v9 e1 e1 d1 c1
+2: e1 e1 e1 f1
+2: @piano2 v10 o3 a4. o4 c8 o3 a4 f4 b4. o4 d8 o3 b4 g4 g4. b8 g4 e4 o4 c4. o3 b8 a2
+2: a8 a8 o4 c4 o3 a4 f4 g8 g8 b4 o4 d2 c4. o3 b8 g4 e4 d2 r2
+2: r1 r1 r1 r1
+2: r1 r1 r1 r1
+2: @flute o4 e8 c8 e8 e4. e4 c8 o3 a8 o4 c8 e4. c4 d8 o3 a8 o4 d8 f4. d8 d8 o3 b4 o4 d2.
+2: e8 g8 e8 o3 b4. b4 a8 o4 c8 e8 e4. c4 d4 c8 o3 a8 g4 b4 a2. r4
+2: @choir v9 o4 e1 e1 d1 c1
+2: e1 e1 e1 f1
+2: r4. @piano2 v6 e8 c+8 e8 f+4. e4 c+8 o3 a8 o4 c+8 e4. c+4 d8 o3 b8 o4 d8 f+4. e8 d8 o3 b4 o4 e2.
+2: e8 g+8 e8 c+4. o3 b4 a8 o4 c+8 f+8 e4. c+4 d4 c+8 o3 b8 g+4 b4 a2&a8
+2: @mallet v10 o4 e8 c8 e8 e4. e4 c8 o3 a8 o4 c8 e4. c4 d8 o3 a8 o4 d8 f4. d8 d8 o3 b4 o4 d2.
+2: e8 g8 e8 o3 b4. b4 a8 o4 c8 e8 e4. c4 d4 c8 o3 a8 g4 b4 a2. r4
+3: @guitar v10 o3 g4. g4. g4 g4. g4. g4 a4. a4. a4 b4. b4. b4
+3: o4 c4. c4. c4 c4. c4. c4 o3 a4. a4. a4 b4. b4. b4
+3: b4. b4. b4 o4 c4. c4. c4 o3 a4. a8 r4 b4 o4 c4. c4. c4
+3: c4. c4. c4 c4. c4. c4 o3 a4. a4. a4 b4. b4. b4
+3: b4. b4. b4 o4 c4. c4. c4 o3 a4. a8 r4 b4 o4 c4. c4. c4
+3: @piano o3 a2 a2 g2 g2 g2 g2 g2 g2
+3: a2 a2 g2 g2 g2 g2 f2 f2
+3: @strings e1 g1 g1 g1
+3: a1 g1 g1 f1
+3: @guitar v11 g8 v8 o4 c8 e8 c8 v11 o3 g8 v8 o4 c8 e8 c8 v11 o3 g8 v8 o4 c8 e8 c8 v11 o3 g8 v8 o4 c8 e8 c8 v11 o3 a8 v8 o4 c8 f8 c8 v11 o3 a8 v8 o4 c8 f8 c8 v11 o3 b8 v8 o4 d8 f8 d8 v11 o3 b8 v8 o4 d8 f8 d8
+3: v11 o3 b8 v8 o4 d8 g8 d8 v11 o3 b8 v8 o4 d8 g8 d8 v11 c8 v8 e8 g8 e8 v11 c8 v8 e8 g8 e8 v11 o3 a8 v8 o4 c8 f8 c8 v11 o3 b8 v8 o4 d8 f8 d8 v11 c8 v8 e8 g8 e8 v11 c8 v8 e8 g8 e8
+3: r8 @organ v10 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 o3 a8 r8 a8 r8 a8 r8 a8 r8 b8 r8 b8 r8 b8 r8 b8
+3: r8 b8 r8 b8 r8 b8 r8 b8 r8 o4 c8 r8 c8 r8 c8 r8 c8 r8 o3 a8 r8 a8 r8 b8 r8 b8 r8 o4 c8 r8 c8 r8 c8 r8 c8
+3: @guitar o3 a4. a4. a4 g4. g4. g4 g4. g4. g4 g4. g4. g4
+3: a4. a4. a4 g4. g4. g4 g4. g4. g4 f4. f4. f4
+3: @piano e4. e4. e4 e4. e4. e4 f+4. f+4. f+4 g+4. g+4. g+4
+3: g+4. g+4. g+4 a4. a4. a4 f+4. f+8 r4 g+4 a4. a4. a4
+3: @strings o4 c2 c2 c2 c2 o3 a2 a2 b2 b2
+3: b2 b2 o4 c2 c2 o3 a2 b2 o4 c2 c2
+4: @guitar v10 o4 c4. c4. c4 c4. c4. c4 c4. c4. c4 d4. d4. d4
+4: e4. e4. e4 e4. e4. e4 c4. c4. c4 d4. d4. d4
+4: d4. d4. d4 e4. e4. e4 c4. c8 r4 d4 e4. e4. e4
+4: e4. e4. e4 e4. e4. e4 c4. c4. c4 d4. d4. d4
+4: d4. d4. d4 e4. e4. e4 c4. c8 r4 d4 e4. e4. e4
+4: @piano c2 c2 o3 b2 b2 b2 b2 o4 c2 c2
+4: c2 c2 o3 b2 b2 o4 c2 c2 o3 b2 b2
+4: @strings a1 b1 b1 o4 c1
+4: c1 o3 b1 o4 c1 o3 b1
+4: @choir v6 o4 c1 c1 c1 d1
+4: d1 e1 c2 d2 e1
+4: r8 @organ v10 e8 r8 e8 r8 e8 r8 e8 r8 e8 r8 e8 r8 e8 r8 e8 r8 c8 r8 c8 r8 c8 r8 c8 r8 d8 r8 d8 r8 d8 r8 d8
+4: r8 d8 r8 d8 r8 d8 r8 d8 r8 e8 r8 e8 r8 e8 r8 e8 r8 c8 r8 c8 r8 d8 r8 d8 r8 e8 r8 e8 r8 e8 r8 e8
+4: @guitar c4. c4. c4 o3 b4. b4. b4 b4. b4. b4 o4 c4. c4. c4
+4: c4. c4. c4 o3 b4. b4. b4 o4 c4. c4. c4 o3 b4. b4. b4
+4: @piano a4. a4. a4 a4. a4. a4 a4. a4. a4 b4. b4. b4
+4: b4. b4. b4 o4 c+4. c+4. c+4 o3 a4. a8 r4 b4 o4 c+4. c+4. c+4
+4: @strings e2 e2 e2 e2 c2 c2 d2 d2
+4: d2 d2 e2 e2 c2 d2 e2 e2
+5: @guitar v10 o4 e4. e4. e4 e4. e4. e4 f4. f4. f4 f4. f4. f4
+5: g4. g4. g4 g4. g4. g4 f4. f4. f4 f4. f4. f4
+5: g4. g4. g4 g4. g4. g4 f4. f8 r4 f4 g4. g4. g4
+5: g4. g4. g4 g4. g4. g4 f4. f4. f4 f4. f4. f4
+5: g4. g4. g4 g4. g4. g4 f4. f8 r4 f4 g4. g4. g4
+5: @piano e2 e2 d2 d2 d2 d2 e2 e2
+5: e2 e2 d2 d2 e2 e2 d2 d2
+5: @strings c1 d1 d1 e1
+5: e1 d1 e1 d1
+5: @choir v6 e1 e1 f1 f1
+5: g1 g1 f2 f2 g1
+5: r8 @organ v10 g8 r8 g8 r8 g8 r8 g8 r8 g8 r8 g8 r8 g8 r8 g8 r8 f8 r8 f8 r8 f8 r8 f8 r8 f8 r8 f8 r8 f8 r8 f8
+5: r8 g8 r8 g8 r8 g8 r8 g8 r8 g8 r8 g8 r8 g8 r8 g8 r8 f8 r8 f8 r8 f8 r8 f8 r8 g8 r8 g8 r8 g8 r8 g8
+5: @guitar e4. e4. e4 d4. d4. d4 d4. d4. d4 e4. e4. e4
+5: e4. e4. e4 d4. d4. d4 e4. e4. e4 d4. d4. d4
+5: @piano c+4. c+4. c+4 c+4. c+4. c+4 d4. d4. d4 d4. d4. d4
+5: e4. e4. e4 e4. e4. e4 d4. d8 r4 d4 e4. e4. e4
+5: @strings g2 g2 g2 g2 f2 f2 f2 f2
+5: g2 g2 g2 g2 f2 f2 g2 g2
+6: @bass v13 o3 c1 o2 a1 o3 d1 o2 g1
+6: o3 c4. v10 c4. g4 v13 o2 a4. v10 a4. o3 e4 v13 d4. v10 d4. a4 v13 o2 g4. v10 g4. o3 d4
+6: v13 o2 e4. v10 e4. b4 v13 a4. v10 a4. o3 e4 v13 d4. v10 d4. d4 v13 c4. v10 c4. g4
+6: v13 c4. v10 c4. g4 v13 o2 a4. v10 a4. o3 e4 v13 d4. v10 d4. a4 v13 o2 g4. v10 g4. o3 d4
+6: v13 o2 e4. v10 e4. b4 v13 a4. v10 a4. o3 e4 v13 d4. v10 d4. d4 v13 c4. v10 c4. g4
+6: v13 o2 f4. v10 f4. o3 c4 v13 o2 g4. v10 g4. o3 d4 v13 o2 e4. v10 e4. b4 v13 a4. v10 a4. o3 e4
+6: v13 o2 f4. v10 f4. o3 c4 v13 o2 g4. v10 g4. o3 d4 v13 c4. v10 c4. g4 v13 o2 g4. v10 g4. o3 d4
+6: v13 o2 f2 v10 o3 c2 v13 o2 g2 v10 o3 d2 v13 o2 e2 v10 b2 v13 a2 v10 o3 e2
+6: v13 o2 f2 v10 o3 c2 v13 o2 g2 v10 o3 d2 v13 c2 v10 g2 v13 o2 g2 v10 o3 d2
+6: v13 c1 o2 a1 o3 d1 o2 g1
+6: e1 a1 o3 d1 c1
+6: c2 v10 g2 v13 o2 a2 v10 o3 e2 v13 d2 v10 a2 v13 o2 g2 v10 o3 d2
+6: v13 o2 e2 v10 b2 v13 a2 v10 o3 e2 v13 d2 v10 d2 v13 c2 v10 g2
+6: v13 o2 f4. v10 f4. o3 c4 v13 o2 g4. v10 g4. o3 d4 v13 o2 e4. v10 e4. b4 v13 a4. v10 a4. o3 e4
+6: v13 o2 f4. v10 f4. o3 c4 v13 o2 g4. v10 g4. o3 d4 v13 c4. v10 c4. g4 v13 o2 g4. v10 g4. o3 d4
+6: v13 o2 a4. v10 a4. o3 e4 v13 o2 f+4. v10 f+4. o3 c+4 v13 o2 b4. v10 b4. o3 f+4 v13 o2 e4. v10 e4. b4
+6: v13 c+4. v10 c+4. g+4 v13 f+4. v10 f+4. o3 c+4 v13 o2 b4. v10 b4. b4 v13 a4. v10 a4. o3 e4
+6: v13 c2 v10 g2 v13 o2 a2 v10 o3 e2 v13 d2 v10 a2 v13 o2 g2 v10 o3 d2
+6: v13 o2 e2 v10 b2 v13 a2 v10 o3 e2 v13 d2 v10 d2 v13 c2 v10 g2
+7: r1 r1 r1 r1
+7: @kick v12 o4 c8 r2 c8 r4 c8 r2 c8 r4 c8 r2 c8 r4 c8 r2 c8 r4
+7: c8 r2 c8 r4 c8 r2 c8 r4 c8 r2 c8 r4 c8 r2 c8 r4
+7: c8 r8 @rim c8 @kick c8 c8 r8 @rim c8 r8 @kick c8 r8 @rim c8 @kick c8 c8 r8 @rim c8 r8 @kick c8 r8 @rim c8 @kick c8 c8 r8 @rim c8 r8 @kick c8 r8 @rim c8 @kick c8 c8 r8 @rim c8 r8
+7: @kick c8 r8 @rim c8 @kick c8 c8 r8 @rim c8 r8 @kick c8 r8 @rim c8 @kick c8 c8 r8 @rim c8 r8 @kick c8 r8 @rim c8 @kick c8 c8 r8 @rim c8 r8 @kick c8 r8 @rim c8 @kick c8 c8 @tom v9 c8 v11 c8 @rim v7 c8
+7: @kick v12 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 r8
+7: @kick c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 c8 @tom v9 c8 v11 c8 @snare v7 c8
+7: @kick v12 c8 r2 c8 r4 c8 r2 c8 r4 c8 r2 c8 r4 c8 r2 c8 r4
+7: c8 r2 c8 r4 c8 r2 c8 r4 c8 r2 c8 r4 c8 r2 c8 r4
+7: r1 r1 r1 r1
+7: r1 r1 r1 r1
+7: c8 r8 @rim c8 @kick c8 c8 r8 @rim c8 r8 @kick c8 r8 @rim c8 @kick c8 c8 r8 @rim c8 r8 @kick c8 r8 @rim c8 @kick c8 c8 r8 @rim c8 r8 @kick c8 r8 @rim c8 @kick c8 c8 r8 @rim c8 r8
+7: @kick c8 r8 @rim c8 @kick c8 c8 r8 @rim c8 r8 @kick c8 r8 @rim c8 @kick c8 c8 r8 @rim c8 r8 @kick c8 r8 @rim c8 @kick c8 c8 r8 @rim c8 r8 @kick c8 r8 @rim c8 @kick c8 c8 @tom v9 c8 v11 c8 @rim v7 c8
+7: @kick v12 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 r8
+7: @kick c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 c8 @tom v9 c8 v11 c8 @snare v7 c8
+7: @kick v12 c8 r2 c8 r4 c8 r2 c8 r4 c8 r2 c8 r4 c8 r2 c8 r4
+7: c8 r2 c8 r4 c8 r2 c8 r4 c8 r2 c8 r4 c8 r2 c8 r4
+7: r1 r1 r1 r1
+7: r1 r1 r1 r1
+8: r1 r1 r1 r1
+8: @hat v12 o4 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8
+8: v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8
+8: v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8
+8: v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8
+8: v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8
+8: v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8
+8: v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8
+8: v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8
+8: r4 c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r8
+8: r4 c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r8
+8: v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8
+8: v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8
+8: v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8
+8: v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8
+8: v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8
+8: v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8
+8: r4 c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r8
+8: r4 c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r8
+end
+
+# cruise: 72 bars, 163 s
+song cruise loop tempo=106
+1: r1 r1 r1 r1
+1: r8 @horn v13 o4 f+8 a8 o5 c+4 o4 a8 r8 f+8 r8 f8 g+8 b4 g+4. r8 a8 o5 c+8 e4 c+8 o4 b8 a8 b4 g8 b8 a2
+1: r8 f+8 a8 o5 c+4 d8 c+8 o4 a8 b4 g+8 f8 g+2 a8 a8 r8 o5 c+8 o4 b8 a8 f+4 e4 f+2.
+1: r8 @clarinet f+8 a8 o5 c+4 o4 a8 r8 f+8 r8 f8 g+8 b4 g+4. r8 a8 o5 c+8 e4 c+8 o4 b8 a8 b4 g8 b8 a2
+1: r8 f+8 a8 o5 c+4 d8 c+8 o4 a8 b4 g+8 f8 g+2 a8 a8 r8 o5 c+8 o4 b8 a8 f+4 e4 f+2.
+1: @piano2 o5 d4. o4 b8 a4 f+4 e8 g+8 b4 o5 d2 c+4. o4 b8 a4 g+4 a4 o5 c+2.
+1: d8 d8 r8 o4 b8 a4 f+4 f8 g+8 b4 o5 c+2 c+4. o4 a8 f+4 a4 g+2 r2
+1: r1 r1 r1 r1
+1: r1 r1 r1 r1
+1: @horn o5 d4. o4 b8 a4 f+4 e8 g+8 b4 o5 d2 c+4. o4 b8 a4 g+4 a4 o5 c+2.
+1: d8 d8 r8 o4 b8 a4 f+4 f8 g+8 b4 o5 c+2 c+4. o4 a8 f+4 a4 g+2 r2
+1: r8 @mallet f+8 a8 o5 c+4 o4 a8 r8 f+8 r8 f8 g+8 b4 g+4. r8 a8 o5 c+8 e4 c+8 o4 b8 a8 b4 g8 b8 a2
+1: r8 f+8 a8 o5 c+4 d8 c+8 o4 a8 b4 g+8 f8 g+2 a8 a8 r8 o5 c+8 o4 b8 a8 f+4 e4 f+2.
+1: @clarinet o5 d4. o4 b8 a4 f+4 e8 g+8 b4 o5 d2 c+4. o4 b8 a4 g+4 a4 o5 c+2.
+1: d8 d8 r8 o4 b8 a4 f+4 f8 g+8 b4 o5 c+2 c+4. o4 a8 f+4 a4 g+2 r2
+1: r8 @horn g+8 b8 o5 d+4 o4 b8 r8 g+8 r8 g8 a+8 o5 c+4 o4 a+4. r8 b8 o5 d+8 f+4 d+8 c+8 o4 b8 o5 c+4 o4 a8 o5 c+8 o4 b2
+1: r8 g+8 b8 o5 d+4 e8 d+8 o4 b8 o5 c+4 o4 a+8 g8 a+2 b8 b8 r8 o5 d+8 c+8 o4 b8 g+4 f+4 g+2.
+1: r8 @piano2 f+8 a8 o5 c+4 d8 c+8 o4 a8 b4 g+8 f8 g+2 a8 a8 r8 o5 c+8 o4 b8 a8 f+4 e4 f+2.
+2: r1 r1 r1 r1
+2: r1 r1 r1 r1
+2: r1 r1 r1 r1
+2: r8 @horn v10 o4 d8 f+8 a4 f+8 r8 d8 r8 c+8 f8 g+4 f4. r8 f+8 a8 o5 c+4 o4 a8 f+8 f+8 g4 e8 g8 e2
+2: r8 d8 f+8 a4 a8 a8 f+8 g+4 f8 c+8 f2 f+8 f+8 r8 a8 f+8 f+8 c+4 c+4 c+2.
+2: @strings v9 d1 d1 c+1 e1
+2: d1 o3 b1 o4 c+1 o3 b1
+2: r1 r1 r1 r1
+2: r1 r1 r1 r1
+2: @clarinet v10 o4 b4. f+8 f+4 d4 o3 b8 o4 e8 g+4 b2 a4. g+8 e4 e4 f+4 a2.
+2: b8 b8 r8 f+8 f+4 d4 c+8 f8 g+4 g+2 a4. f+8 d4 f+4 f2 r2
+2: r8 @piano2 o3 f+8 a8 o4 c+4 o3 a8 r8 f+8 r8 f8 g+8 b4 g+4. r8 a8 o4 c+8 e4 c+8 o3 b8 a8 b4 g8 b8 a2
+2: r8 f+8 a8 o4 c+4 d8 c+8 o3 a8 b4 g+8 f8 g+2 a8 a8 r8 o4 c+8 o3 b8 a8 f+4 e4 f+2.
+2: @strings v9 o4 d1 d1 c+1 e1
+2: d1 o3 b1 o4 c+1 o3 b1
+2: r8 @piano2 v10 o4 e8 g+8 b4 g+8 r8 e8 r8 d+8 g8 a+4 g4. r8 g+8 b8 o5 d+4 o4 b8 g+8 g+8 a4 f+8 a8 f+2
+2: r8 e8 g+8 b4 b8 b8 g+8 a+4 g8 d+8 g2 g+8 g+8 r8 b8 g+8 g+8 d+4 d+4 d+2.
+2: r1 r1 r1 r1
+3: @piano v10 o3 a4 r8 a4 r4 a8 g+4 r8 g+4 r4 g+8 a4 r8 a4 r4 a8 g4 r8 g8 r4. g8
+3: a4 r8 a4 r4 a8 g+4 r8 g+4 r4 g+8 a4 r8 a4 r4 a8 g4 r8 g8 r4. g8
+3: a4 r8 a4 r4 a8 g+4 r8 g+4 r4 g+8 a4 r8 a4 r4 a8 a4 r8 a4 r4 a8
+3: @guitar a4 r8 a4 r4 a8 g+4 r8 g+4 r4 g+8 a4 r8 a4 r4 a8 g4 r8 g8 r4. g8
+3: a4 r8 a4 r4 a8 g+4 r8 g+4 r4 g+8 a4 r8 a4 r4 a8 a4 r8 a4 r4 a8
+3: @organ a4 r8 a4 r4 a8 b4 r8 b4 r4 b8 o4 c+4 r8 c+4 r4 c+8 o3 a4 r8 a4 r4 a8
+3: a4 r8 a4 r4 a8 g+4 r8 g+4 r4 g+8 a4 r8 a4 r4 a8 g+4 r8 g+4 r4 g+8
+3: a8 r2 a8 r4 g+8 r2 g+8 r4 a8 r2 a8 r4 g8 r2 g8 r4
+3: a8 r2 a8 r4 g+8 r2 g+8 r4 a8 r2 a8 r4 a8 r2 a8 r4
+3: @piano a4 r8 a4 r4 a8 b4 r8 b4 r4 b8 o4 c+4 r8 c+4 r4 c+8 o3 a4 r8 a4 r4 a8
+3: a4 r8 a4 r4 a8 g+4 r8 g+4 r4 g+8 a4 r8 a4 r4 a8 g+4 r8 g+4 r4 g+8
+3: r8 @guitar a8 r8 a8 r8 a8 r8 a8 r8 g+8 r8 g+8 r8 g+8 r8 g+8 r8 a8 r8 a8 r8 a8 r8 a8 r8 g8 r8 g8 r8 g8 r8 g8
+3: r8 a8 r8 a8 r8 a8 r8 a8 r8 g+8 r8 g+8 r8 g+8 r8 g+8 r8 a8 r8 a8 r8 a8 r8 a8 r8 a8 r8 a8 r8 a8 r8 a8
+3: @piano a4 r8 a4 r4 a8 b4 r8 b4 r4 b8 o4 c+4 r8 c+4 r4 c+8 o3 a4 r8 a4 r4 a8
+3: a4 r8 a4 r4 a8 g+4 r8 g+4 r4 g+8 a4 r8 a4 r4 a8 g+4 r8 g+4 r4 g+8
+3: b4 r8 b4 r4 b8 a+4 r8 a+4 r4 a+8 b4 r8 b4 r4 b8 a4 r8 a8 r4. a8
+3: b4 r8 b4 r4 b8 a+4 r8 a+4 r4 a+8 b4 r8 b4 r4 b8 b4 r8 b4 r4 b8
+3: @organ a8 r2 a8 r4 g+8 r2 g+8 r4 a8 r2 a8 r4 a8 r2 a8 r4
+4: @piano v10 o4 c+4 r8 c+4 r4 c+8 o3 b4 r8 b4 r4 b8 o4 c+4 r8 c+4 r4 c+8 o3 b4 r8 b8 r4. o4 c+8
+4: c+4 r8 c+4 r4 c+8 o3 b4 r8 b4 r4 b8 o4 c+4 r8 c+4 r4 c+8 o3 b4 r8 b8 r4. o4 c+8
+4: c+4 r8 c+4 r4 c+8 o3 b4 r8 b4 r4 b8 o4 c+4 r8 c+4 r4 c+8 c+4 r8 c+4 r4 c+8
+4: @guitar c+4 r8 c+4 r4 c+8 o3 b4 r8 b4 r4 b8 o4 c+4 r8 c+4 r4 c+8 o3 b4 r8 b8 r4. o4 c+8
+4: c+4 r8 c+4 r4 c+8 o3 b4 r8 b4 r4 b8 o4 c+4 r8 c+4 r4 c+8 c+4 r8 c+4 r4 c+8
+4: @organ d4 r8 d4 r4 d8 d4 r8 d4 r4 d8 e4 r8 e4 r4 e8 c+4 r8 c+4 r4 c+8
+4: d4 r8 d4 r4 d8 o3 b4 r8 b4 r4 b8 o4 c+4 r8 c+4 r4 c+8 o3 b4 r8 b4 r4 b8
+4: o4 c+8 r2 c+8 r4 o3 b8 r2 b8 r4 o4 c+8 r2 c+8 r4 o3 b8 r2 o4 c+8 r4
+4: c+8 r2 c+8 r4 o3 b8 r2 b8 r4 o4 c+8 r2 c+8 r4 c+8 r2 c+8 r4
+4: @piano d4 r8 d4 r4 d8 d4 r8 d4 r4 d8 e4 r8 e4 r4 e8 c+4 r8 c+4 r4 c+8
+4: d4 r8 d4 r4 d8 o3 b4 r8 b4 r4 b8 o4 c+4 r8 c+4 r4 c+8 o3 b4 r8 b4 r4 b8
+4: r8 @guitar o4 c+8 r8 c+8 r8 c+8 r8 c+8 r8 o3 b8 r8 b8 r8 b8 r8 b8 r8 o4 c+8 r8 c+8 r8 c+8 r8 c+8 r8 o3 b8 r8 b8 r8 o4 c+8 r8 c+8
+4: r8 c+8 r8 c+8 r8 c+8 r8 c+8 r8 o3 b8 r8 b8 r8 b8 r8 b8 r8 o4 c+8 r8 c+8 r8 c+8 r8 c+8 r8 c+8 r8 c+8 r8 c+8 r8 c+8
+4: @piano d4 r8 d4 r4 d8 d4 r8 d4 r4 d8 e4 r8 e4 r4 e8 c+4 r8 c+4 r4 c+8
+4: d4 r8 d4 r4 d8 o3 b4 r8 b4 r4 b8 o4 c+4 r8 c+4 r4 c+8 o3 b4 r8 b4 r4 b8
+4: o4 d+4 r8 d+4 r4 d+8 c+4 r8 c+4 r4 c+8 d+4 r8 d+4 r4 d+8 c+4 r8 c+8 r4. d+8
+4: d+4 r8 d+4 r4 d+8 c+4 r8 c+4 r4 c+8 d+4 r8 d+4 r4 d+8 d+4 r8 d+4 r4 d+8
+4: @organ c+8 r2 c+8 r4 o3 b8 r2 b8 r4 o4 c+8 r2 c+8 r4 c+8 r2 c+8 r4
+5: @piano v10 o4 f+4 r8 f+4 r4 f+8 f4 r8 f4 r4 f8 e4 r8 e4 r4 e8 d4 r8 d8 r4. e8
+5: f+4 r8 f+4 r4 f+8 f4 r8 f4 r4 f8 e4 r8 e4 r4 e8 d4 r8 d8 r4. e8
+5: f+4 r8 f+4 r4 f+8 f4 r8 f4 r4 f8 e4 r8 e4 r4 e8 e4 r8 e4 r4 e8
+5: @guitar f+4 r8 f+4 r4 f+8 f4 r8 f4 r4 f8 e4 r8 e4 r4 e8 d4 r8 d8 r4. e8
+5: f+4 r8 f+4 r4 f+8 f4 r8 f4 r4 f8 e4 r8 e4 r4 e8 e4 r8 e4 r4 e8
+5: @organ f+4 r8 f+4 r4 f+8 g+4 r8 g+4 r4 g+8 g+4 r8 g+4 r4 g+8 e4 r8 e4 r4 e8
+5: f+4 r8 f+4 r4 f+8 f4 r8 f4 r4 f8 f+4 r8 f+4 r4 f+8 f4 r8 f4 r4 f8
+5: f+8 r2 f+8 r4 f8 r2 f8 r4 e8 r2 e8 r4 d8 r2 e8 r4
+5: f+8 r2 f+8 r4 f8 r2 f8 r4 e8 r2 e8 r4 e8 r2 e8 r4
+5: @piano f+4 r8 f+4 r4 f+8 g+4 r8 g+4 r4 g+8 g+4 r8 g+4 r4 g+8 e4 r8 e4 r4 e8
+5: f+4 r8 f+4 r4 f+8 f4 r8 f4 r4 f8 f+4 r8 f+4 r4 f+8 f4 r8 f4 r4 f8
+5: r8 @guitar f+8 r8 f+8 r8 f+8 r8 f+8 r8 f8 r8 f8 r8 f8 r8 f8 r8 e8 r8 e8 r8 e8 r8 e8 r8 d8 r8 d8 r8 e8 r8 e8
+5: r8 f+8 r8 f+8 r8 f+8 r8 f+8 r8 f8 r8 f8 r8 f8 r8 f8 r8 e8 r8 e8 r8 e8 r8 e8 r8 e8 r8 e8 r8 e8 r8 e8
+5: @piano f+4 r8 f+4 r4 f+8 g+4 r8 g+4 r4 g+8 g+4 r8 g+4 r4 g+8 e4 r8 e4 r4 e8
+5: f+4 r8 f+4 r4 f+8 f4 r8 f4 r4 f8 f+4 r8 f+4 r4 f+8 f4 r8 f4 r4 f8
+5: g+4 r8 g+4 r4 g+8 g4 r8 g4 r4 g8 f+4 r8 f+4 r4 f+8 e4 r8 e8 r4. f+8
+5: g+4 r8 g+4 r4 g+8 g4 r8 g4 r4 g8 f+4 r8 f+4 r4 f+8 f+4 r8 f+4 r4 f+8
+5: @organ f+8 r2 f+8 r4 f8 r2 f8 r4 e8 r2 e8 r4 e8 r2 e8 r4
+6: @bass v13 o3 d8 v10 o4 d8 r8 o3 d8 d8 o4 d8 o3 a8 o4 d8 v13 o3 c+8 v10 o4 c+8 r8 o3 c+8 c+8 o4 c+8 o3 g+8 o4 c+8 v13 o2 f+8 v10 o3 f+8 r8 o2 f+8 f+8 o3 f+8 c+8 f+8 v13 o2 e8 v10 o3 e8 r8 o2 e8 a8 o3 a8 e8 a8
+6: v13 d8 v10 o4 d8 r8 o3 d8 d8 o4 d8 o3 a8 o4 d8 v13 o3 c+8 v10 o4 c+8 r8 o3 c+8 c+8 o4 c+8 o3 g+8 o4 c+8 v13 o2 f+8 v10 o3 f+8 r8 o2 f+8 f+8 o3 f+8 c+8 f+8 v13 o2 e8 v10 o3 e8 r8 o2 e8 a8 o3 a8 e8 a8
+6: v13 d8 v10 o4 d8 r8 o3 d8 d8 o4 d8 o3 a8 o4 d8 v13 o3 c+8 v10 o4 c+8 r8 o3 c+8 c+8 o4 c+8 o3 g+8 o4 c+8 v13 o2 f+8 v10 o3 f+8 r8 o2 f+8 f+8 o3 f+8 c+8 f+8 v13 o2 f+8 v10 o3 f+8 r8 o2 f+8 f+8 o3 f+8 c+8 f+8
+6: v13 d8 v10 o4 d8 r8 o3 d8 d8 o4 d8 o3 a8 o4 d8 v13 o3 c+8 v10 o4 c+8 r8 o3 c+8 c+8 o4 c+8 o3 g+8 o4 c+8 v13 o2 f+8 v10 o3 f+8 r8 o2 f+8 f+8 o3 f+8 c+8 f+8 v13 o2 e8 v10 o3 e8 r8 o2 e8 a8 o3 a8 e8 a8
+6: v13 d8 v10 o4 d8 r8 o3 d8 d8 o4 d8 o3 a8 o4 d8 v13 o3 c+8 v10 o4 c+8 r8 o3 c+8 c+8 o4 c+8 o3 g+8 o4 c+8 v13 o2 f+8 v10 o3 f+8 r8 o2 f+8 f+8 o3 f+8 c+8 f+8 v13 o2 f+8 v10 o3 f+8 r8 o2 f+8 f+8 o3 f+8 c+8 f+8
+6: v13 o2 b8 v10 o3 b8 r8 o2 b8 b8 o3 b8 f+8 b8 v13 o2 e8 v10 o3 e8 r8 o2 e8 e8 o3 e8 o2 b8 o3 e8 v13 o2 a8 v10 o3 a8 r8 o2 a8 a8 o3 a8 e8 a8 v13 o2 f+8 v10 o3 f+8 r8 o2 f+8 f+8 o3 f+8 c+8 f+8
+6: v13 o2 b8 v10 o3 b8 r8 o2 b8 b8 o3 b8 f+8 b8 v13 c+8 v10 o4 c+8 r8 o3 c+8 c+8 o4 c+8 o3 g+8 o4 c+8 v13 o3 d8 v10 o4 d8 r8 o3 d8 d8 o4 d8 o3 a8 o4 d8 v13 o3 c+8 v10 o4 c+8 r8 o3 c+8 c+8 o4 c+8 o3 g+8 o4 c+8
+6: v13 o3 d8 r8 v10 d8 o4 d8 r8 o3 a8 a8 r8 v13 c+8 r8 v10 c+8 o4 c+8 r8 o3 g+8 b8 r8 v13 o2 f+8 r8 v10 f+8 o3 f+8 r8 c+8 e8 r8 v13 o2 e8 r8 v10 e8 o3 e8 r8 e8 g8 r8
+6: v13 d8 r8 v10 d8 o4 d8 r8 o3 a8 a8 r8 v13 c+8 r8 v10 c+8 o4 c+8 r8 o3 g+8 b8 r8 v13 o2 f+8 r8 v10 f+8 o3 f+8 r8 c+8 e8 r8 v13 o2 f+8 r8 v10 f+8 o3 f+8 r8 c+8 e8 r8
+6: v13 o2 b8 v10 o3 b8 r8 o2 b8 b8 o3 b8 f+8 b8 v13 o2 e8 v10 o3 e8 r8 o2 e8 e8 o3 e8 o2 b8 o3 e8 v13 o2 a8 v10 o3 a8 r8 o2 a8 a8 o3 a8 e8 a8 v13 o2 f+8 v10 o3 f+8 r8 o2 f+8 f+8 o3 f+8 c+8 f+8
+6: v13 o2 b8 v10 o3 b8 r8 o2 b8 b8 o3 b8 f+8 b8 v13 c+8 v10 o4 c+8 r8 o3 c+8 c+8 o4 c+8 o3 g+8 o4 c+8 v13 o3 d8 v10 o4 d8 r8 o3 d8 d8 o4 d8 o3 a8 o4 d8 v13 o3 c+8 v10 o4 c+8 r8 o3 c+8 c+8 o4 c+8 o3 g+8 o4 c+8
+6: v13 o3 d8 r8 v10 d8 o4 d8 r8 o3 a8 a8 r8 v13 c+8 r8 v10 c+8 o4 c+8 r8 o3 g+8 b8 r8 v13 o2 f+8 r8 v10 f+8 o3 f+8 r8 c+8 e8 r8 v13 o2 e8 r8 v10 e8 o3 e8 r8 e8 g8 r8
+6: v13 d8 r8 v10 d8 o4 d8 r8 o3 a8 a8 r8 v13 c+8 r8 v10 c+8 o4 c+8 r8 o3 g+8 b8 r8 v13 o2 f+8 r8 v10 f+8 o3 f+8 r8 c+8 e8 r8 v13 o2 f+8 r8 v10 f+8 o3 f+8 r8 c+8 e8 r8
+6: v13 o2 b8 v10 o3 b8 r8 o2 b8 b8 o3 b8 f+8 b8 v13 o2 e8 v10 o3 e8 r8 o2 e8 e8 o3 e8 o2 b8 o3 e8 v13 o2 a8 v10 o3 a8 r8 o2 a8 a8 o3 a8 e8 a8 v13 o2 f+8 v10 o3 f+8 r8 o2 f+8 f+8 o3 f+8 c+8 f+8
+6: v13 o2 b8 v10 o3 b8 r8 o2 b8 b8 o3 b8 f+8 b8 v13 c+8 v10 o4 c+8 r8 o3 c+8 c+8 o4 c+8 o3 g+8 o4 c+8 v13 o3 d8 v10 o4 d8 r8 o3 d8 d8 o4 d8 o3 a8 o4 d8 v13 o3 c+8 v10 o4 c+8 r8 o3 c+8 c+8 o4 c+8 o3 g+8 o4 c+8
+6: v13 o2 e8 v10 o3 e8 r8 o2 e8 e8 o3 e8 o2 b8 o3 e8 v13 o2 d+8 v10 o3 d+8 r8 o2 d+8 d+8 o3 d+8 o2 a+8 o3 d+8 v13 o2 g+8 v10 o3 g+8 r8 o2 g+8 g+8 o3 g+8 d+8 g+8 v13 o2 f+8 v10 o3 f+8 r8 o2 f+8 b8 o3 b8 f+8 b8
+6: v13 o2 e8 v10 o3 e8 r8 o2 e8 e8 o3 e8 o2 b8 o3 e8 v13 o2 d+8 v10 o3 d+8 r8 o2 d+8 d+8 o3 d+8 o2 a+8 o3 d+8 v13 o2 g+8 v10 o3 g+8 r8 o2 g+8 g+8 o3 g+8 d+8 g+8 v13 o2 g+8 v10 o3 g+8 r8 o2 g+8 g+8 o3 g+8 d+8 g+8
+6: v13 d8 v10 o4 d8 r8 o3 d8 d8 o4 d8 o3 a8 o4 d8 v13 o3 c+8 v10 o4 c+8 r8 o3 c+8 c+8 o4 c+8 o3 g+8 o4 c+8 v13 o2 f+8 v10 o3 f+8 r8 o2 f+8 f+8 o3 f+8 c+8 f+8 v13 o2 f+8 v10 o3 f+8 r8 o2 f+8 f+8 o3 f+8 c+8 f+8
+7: @kick v12 o4 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 @tom v9 c8 v11 c8 @snare v7 c8
+7: @kick v12 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8
+7: c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 @tom v9 c8 v11 c8 @snare v7 c8
+7: @kick v12 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8
+7: c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 @tom v9 c8 v11 c8 @snare v7 c8
+7: @kick v12 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8
+7: c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 @tom v9 c8 v11 c8 @snare v7 c8
+7: @kick v12 c8 r8 @rim c8 @kick c8 r8 c8 @rim c8 r8 @kick c8 r8 @rim c8 @kick c8 r8 c8 @rim c8 r8 @kick c8 r8 @rim c8 @kick c8 r8 c8 @rim c8 r8 @kick c8 r8 @rim c8 @kick c8 r8 c8 @rim c8 r8
+7: @kick c8 r8 @rim c8 @kick c8 r8 c8 @rim c8 r8 @kick c8 r8 @rim c8 @kick c8 r8 c8 @rim c8 r8 @kick c8 r8 @rim c8 @kick c8 r8 c8 @rim c8 r8 @kick c8 r8 @rim c8 @kick c8 r8 @tom v9 c8 v11 c8 @rim v7 c8
+7: @kick v12 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8
+7: c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 @tom v9 c8 v11 c8 @snare v7 c8
+7: @kick v12 c8 r8 @rim c8 @kick c8 r8 c8 @rim c8 r8 @kick c8 r8 @rim c8 @kick c8 r8 c8 @rim c8 r8 @kick c8 r8 @rim c8 @kick c8 r8 c8 @rim c8 r8 @kick c8 r8 @rim c8 @kick c8 r8 c8 @rim c8 r8
+7: @kick c8 r8 @rim c8 @kick c8 r8 c8 @rim c8 r8 @kick c8 r8 @rim c8 @kick c8 r8 c8 @rim c8 r8 @kick c8 r8 @rim c8 @kick c8 r8 c8 @rim c8 r8 @kick c8 r8 @rim c8 @kick c8 r8 @tom v9 c8 v11 c8 @rim v7 c8
+7: @kick v12 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8
+7: c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 @tom v9 c8 v11 c8 @snare v7 c8
+7: @kick v12 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8
+7: c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 @kick c8 c8 @tom v9 c8 v11 c8 @snare v7 c8
+7: r1 r1 r1 r1
+8: @hat v12 o4 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8
+8: v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8
+8: v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8
+8: v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8
+8: v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8
+8: v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8
+8: v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8
+8: v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8
+8: v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8
+8: v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8
+8: v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8
+8: v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8
+8: v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8
+8: v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8
+8: v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8
+8: v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8
+8: v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8
+8: r4 c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r8
+end
+
+# breeze: 76 bars, 163 s
+song breeze loop tempo=112
+1: r1 r1 r1 r1
+1: @flute v13 o4 f+4. a4. f+4 e4 d2. g4. b4. g4 f+8 e2.&e8
+1: a4. o5 c+4. o4 a4 a4 f+4 d+2 e4 g4 b4. a8 g4 e2.
+1: @clarinet f+4. a4. f+4 e4 d2. g4. b4. g4 f+8 e2.&e8
+1: a4. o5 c+4. o4 a4 a4 f+4 d+2 e4 g4 b4. a8 g4 e2.
+1: @piano2 b4. o5 d8 o4 b2 a+4. o5 d8 o4 a+2 a4. o5 c+8 o4 a2 a4. f+8 d+2
+1: g4 f+8 e8 b2 o5 c+4 o4 b8 a8 g2 f+2. e4 e2 r2
+1: @mallet f+4. a4. f+4 e4 d2. g4. b4. g4 f+8 e2.&e8
+1: a4. o5 c+4. o4 a4 a4 f+4 d+2 e4 g4 b4. a8 g4 e2.
+1: r1 r1 r1 r1
+1: r1 r1 r1 r1
+1: @horn f+4. a4. f+4 e4 d2. g4. b4. g4 f+8 e2.&e8
+1: a4. o5 c+4. o4 a4 a4 f+4 d+2 e4 g4 b4. a8 g4 e2.
+1: @flute b4. o5 d8 o4 b2 a+4. o5 d8 o4 a+2 a4. o5 c+8 o4 a2 a4. f+8 d+2
+1: g4 f+8 e8 b2 o5 c+4 o4 b8 a8 g2 f+2. e4 e2 r2
+1: @piano2 e4. g4. e4 d4 c2. f4. a4. f4 e8 d2.&d8
+1: g4. b4. g4 g4 e4 c+2 d4 f4 a4. g8 f4 d2.
+1: @flute f+4. a4. f+4 e4 d2. g4. b4. g4 f+8 e2.&e8
+1: a4. o5 c+4. o4 a4 a4 f+4 d+2 e4 g4 b4. a8 g4 e2.
+2: r1 r1 r1 r1
+2: r1 r1 r1 r1
+2: r1 r1 r1 r1
+2: @strings v9 o4 f+1 f+1 g1 g1
+2: a1 a1 g1 g1
+2: @choir f+1 e1 e1 d+1
+2: d1 c+1 c+1 c+1
+2: r4. @flute v6 f+4. a4. f+4 e4 d2. g4. b4. g4 f+8 e2.&e8
+2: a4. o5 c+4. o4 a4 a4 f+4 d+2 e4 g4 b4. a8 g4 e2.
+2: r1 r1 r1 r2 r8
+2: r1 r1 r1 r1
+2: @clarinet v10 d4. f+4. d4 c+4 o3 a2. o4 e4. g4. e4 c+8 c+2.&c+8
+2: f+4. a4. f+4 f+4 d+4 o3 b2 b4 o4 e4 g4. e8 e4 c+2.
+2: @piano2 o3 b4. o4 d8 o3 b2 a+4. o4 d8 o3 a+2 a4. o4 c+8 o3 a2 a4. f+8 d+2
+2: g4 f+8 e8 b2 o4 c+4 o3 b8 a8 g2 f+2. e4 e2 r2
+2: @choir v9 o4 e1 e1 f1 f1
+2: g1 g1 f1 f1
+2: @flute v10 d4. f+4. d4 c+4 o3 a2. o4 e4. g4. e4 c+8 c+2.&c+8
+2: f+4. a4. f+4 f+4 d+4 o3 b2 b4 o4 e4 g4. e8 e4 c+2.
+3: @guitar v10 o3 a8 r4 a8 r4 a8 r4 a8 r4 a8 r4 a8 b8 r4 b8 r4 b8 r4 o4 c+8 r4 c+8 r4 c+8
+3: o3 a8 r4 a8 r4 a8 r4 a8 r4 a8 r4 a8 b8 r4 b8 r4 b8 r4 o4 c+8 r4 c+8 r4 c+8
+3: o3 a8 r4 a8 r4 a8 r4 a8 r4 a8 r4 a8 b8 r4 b8 r4 b8 r4 o4 c+8 r4 c+8 r4 c+8
+3: o3 a8 r4 a8 r4 a8 r4 a8 r4 a8 r4 a8 b8 r4 b8 r4 b8 r4 o4 c+8 r4 c+8 r4 c+8
+3: o3 a8 r4 a8 r4 a8 r4 a8 r4 a8 r4 a8 b8 r4 b8 r4 b8 r4 o4 c+8 r4 c+8 r4 c+8
+3: o3 b8 r4 b8 r4 b8 r4 a+8 r4 a+8 r4 a+8 a8 r4 a8 r4 a8 r4 a8 r4 a8 r4 a8
+3: b8 r4 b8 r4 b8 r4 o4 c+8 r4 c+8 r4 c+8 o3 a8 r4 a8 r4 a8 r4 g8 r4 g8 r4 g8
+3: @piano a8 r4 a8 r4 a8 r4 a8 r4 a8 r4 a8 b8 r4 b8 r4 b8 r4 o4 c+8 r4 c+8 r4 c+8
+3: o3 a8 r4 a8 r4 a8 r4 a8 r4 a8 r4 a8 b8 r4 b8 r4 b8 r4 o4 c+8 r4 c+8 r4 c+8
+3: @guitar v11 o3 b8 v8 o4 d8 f+8 d8 v11 o3 b8 v8 o4 d8 f+8 d8 v11 o3 a+8 v8 o4 d8 g8 d8 v11 o3 a+8 v8 o4 d8 g8 d8 v11 o3 a8 v8 o4 c+8 e8 c+8 v11 o3 a8 v8 o4 c+8 e8 c+8 v11 o3 a8 v8 o4 d+8 f+8 d+8 v11 o3 a8 v8 o4 d+8 f+8 d+8
+3: v11 o3 b8 v8 o4 d8 g8 d8 v11 o3 b8 v8 o4 d8 g8 d8 v11 c+8 v8 e8 g8 e8 v11 c+8 v8 e8 g8 e8 v11 o3 a8 v8 o4 c+8 f+8 c+8 v11 o3 a8 v8 o4 c+8 f+8 c+8 v11 o3 g8 v8 o4 c+8 e8 c+8 v11 o3 g8 v8 o4 c+8 e8 c+8
+3: @strings v10 o3 a1 a1 b1 o4 c+1
+3: o3 a1 a1 b1 o4 c+1
+3: @guitar o3 b8 r4 b8 r4 b8 r4 a+8 r4 a+8 r4 a+8 a8 r4 a8 r4 a8 r4 a8 r4 a8 r4 a8
+3: b8 r4 b8 r4 b8 r4 o4 c+8 r4 c+8 r4 c+8 o3 a8 r4 a8 r4 a8 r4 g8 r4 g8 r4 g8
+3: g8 r4 g8 r4 g8 r4 g8 r4 g8 r4 g8 a8 r4 a8 r4 a8 r4 b8 r4 b8 r4 b8
+3: g8 r4 g8 r4 g8 r4 g8 r4 g8 r4 g8 a8 r4 a8 r4 a8 r4 b8 r4 b8 r4 b8
+3: a2 a2 a2 a2 b2 b2 o4 c+2 c+2
+3: o3 a2 a2 a2 a2 b2 b2 o4 c+2 c+2
+4: @guitar v10 o4 c+8 r4 c+8 r4 c+8 r4 c+8 r4 c+8 r4 c+8 d8 r4 d8 r4 d8 r4 e8 r4 e8 r4 e8
+4: c+8 r4 c+8 r4 c+8 r4 c+8 r4 c+8 r4 c+8 d8 r4 d8 r4 d8 r4 e8 r4 e8 r4 e8
+4: c+8 r4 c+8 r4 c+8 r4 d+8 r4 d+8 r4 d+8 d8 r4 d8 r4 d8 r4 e8 r4 e8 r4 e8
+4: c+8 r4 c+8 r4 c+8 r4 c+8 r4 c+8 r4 c+8 d8 r4 d8 r4 d8 r4 e8 r4 e8 r4 e8
+4: c+8 r4 c+8 r4 c+8 r4 d+8 r4 d+8 r4 d+8 d8 r4 d8 r4 d8 r4 e8 r4 e8 r4 e8
+4: d8 r4 d8 r4 d8 r4 d8 r4 d8 r4 d8 c+8 r4 c+8 r4 c+8 r4 d+8 r4 d+8 r4 d+8
+4: d8 r4 d8 r4 d8 r4 e8 r4 e8 r4 e8 c+8 r4 c+8 r4 c+8 r4 c+8 r4 c+8 r4 c+8
+4: @piano c+8 r4 c+8 r4 c+8 r4 c+8 r4 c+8 r4 c+8 d8 r4 d8 r4 d8 r4 e8 r4 e8 r4 e8
+4: c+8 r4 c+8 r4 c+8 r4 d+8 r4 d+8 r4 d+8 d8 r4 d8 r4 d8 r4 e8 r4 e8 r4 e8
+4: @strings v6 d1 d1 c+1 d+1
+4: d1 e1 c+1 c+1
+4: v10 c+1 c+1 d1 e1
+4: c+1 d+1 d1 e1
+4: @guitar d8 r4 d8 r4 d8 r4 d8 r4 d8 r4 d8 c+8 r4 c+8 r4 c+8 r4 d+8 r4 d+8 r4 d+8
+4: d8 r4 d8 r4 d8 r4 e8 r4 e8 r4 e8 c+8 r4 c+8 r4 c+8 r4 c+8 r4 c+8 r4 c+8
+4: o3 b8 r4 b8 r4 b8 r4 b8 r4 b8 r4 b8 o4 c8 r4 c8 r4 c8 r4 d8 r4 d8 r4 d8
+4: o3 b8 r4 b8 r4 b8 r4 o4 c+8 r4 c+8 r4 c+8 c8 r4 c8 r4 c8 r4 d8 r4 d8 r4 d8
+4: c+2 c+2 c+2 c+2 d2 d2 e2 e2
+4: c+2 c+2 d+2 d+2 d2 d2 e2 e2
+5: @guitar v10 o4 f+8 r4 f+8 r4 f+8 r4 f+8 r4 f+8 r4 f+8 g8 r4 g8 r4 g8 r4 g8 r4 g8 r4 g8
+5: f+8 r4 f+8 r4 f+8 r4 f+8 r4 f+8 r4 f+8 g8 r4 g8 r4 g8 r4 g8 r4 g8 r4 g8
+5: e8 r4 e8 r4 e8 r4 f+8 r4 f+8 r4 f+8 g8 r4 g8 r4 g8 r4 g8 r4 g8 r4 g8
+5: f+8 r4 f+8 r4 f+8 r4 f+8 r4 f+8 r4 f+8 g8 r4 g8 r4 g8 r4 g8 r4 g8 r4 g8
+5: e8 r4 e8 r4 e8 r4 f+8 r4 f+8 r4 f+8 g8 r4 g8 r4 g8 r4 g8 r4 g8 r4 g8
+5: f+8 r4 f+8 r4 f+8 r4 g8 r4 g8 r4 g8 e8 r4 e8 r4 e8 r4 f+8 r4 f+8 r4 f+8
+5: g8 r4 g8 r4 g8 r4 g8 r4 g8 r4 g8 f+8 r4 f+8 r4 f+8 r4 e8 r4 e8 r4 e8
+5: @piano f+8 r4 f+8 r4 f+8 r4 f+8 r4 f+8 r4 f+8 g8 r4 g8 r4 g8 r4 g8 r4 g8 r4 g8
+5: e8 r4 e8 r4 e8 r4 f+8 r4 f+8 r4 f+8 g8 r4 g8 r4 g8 r4 g8 r4 g8 r4 g8
+5: @strings v6 f+1 g1 e1 f+1
+5: g1 g1 f+1 e1
+5: v10 f+1 f+1 g1 g1
+5: e1 f+1 g1 g1
+5: @guitar f+8 r4 f+8 r4 f+8 r4 g8 r4 g8 r4 g8 e8 r4 e8 r4 e8 r4 f+8 r4 f+8 r4 f+8
+5: g8 r4 g8 r4 g8 r4 g8 r4 g8 r4 g8 f+8 r4 f+8 r4 f+8 r4 e8 r4 e8 r4 e8
+5: e8 r4 e8 r4 e8 r4 e8 r4 e8 r4 e8 f8 r4 f8 r4 f8 r4 f8 r4 f8 r4 f8
+5: d8 r4 d8 r4 d8 r4 e8 r4 e8 r4 e8 f8 r4 f8 r4 f8 r4 f8 r4 f8 r4 f8
+5: f+2 f+2 f+2 f+2 g2 g2 g2 g2
+5: e2 e2 f+2 f+2 g2 g2 g2 g2
+6: @bass v13 o3 d4. v10 a8 a4. d8 v13 d4. v10 a8 a4. d8 v13 o2 e4. v10 b8 b4. e8 v13 a4. v10 o3 e8 e4. o2 a8
+6: v13 o3 d4. v10 a8 a4. d8 v13 d4. v10 a8 a4. d8 v13 o2 e4. v10 b8 b4. e8 v13 a4. v10 o3 e8 e4. o2 a8
+6: v13 f+4. v10 o3 c+8 c+4. o2 f+8 v13 b4. v10 o3 f+8 f+4. o2 b8 v13 e4. v10 b8 b4. e8 v13 a4. v10 o3 e8 e4. o2 a8
+6: v13 o3 d4. v10 a8 a4. d8 v13 d4. v10 a8 a4. d8 v13 o2 e4. v10 b8 b4. e8 v13 a4. v10 o3 e8 e4. o2 a8
+6: v13 f+4. v10 o3 c+8 c+4. o2 f+8 v13 b4. v10 o3 f+8 f+4. o2 b8 v13 e4. v10 b8 b4. e8 v13 a4. v10 o3 e8 e4. o2 a8
+6: v13 g4. v10 o3 d8 d4. o2 g8 v13 g4. v10 o3 d8 d4. o2 g8 v13 f+4. v10 o3 c+8 c+4. o2 f+8 v13 b4. v10 o3 f+8 f+4. o2 b8
+6: v13 e4. v10 b8 b4. e8 v13 a4. v10 o3 e8 e4. o2 a8 v13 o3 d4. v10 a8 a4. d8 v13 o2 a4. v10 o3 e8 e4. o2 a8
+6: v13 o3 d4. v10 a8 a4. d8 v13 d4. v10 a8 a4. d8 v13 o2 e4. v10 b8 b4. e8 v13 a4. v10 o3 e8 e4. o2 a8
+6: v13 f+4. v10 o3 c+8 c+4. o2 f+8 v13 b4. v10 o3 f+8 f+4. o2 b8 v13 e4. v10 b8 b4. e8 v13 a4. v10 o3 e8 e4. o2 a8
+6: v13 g2 v10 o3 d2 v13 o2 g2 v10 o3 d2 v13 o2 f+2 v10 o3 c+2 v13 o2 b2 v10 o3 f+2
+6: v13 o2 e2 v10 b2 v13 a2 v10 o3 e2 v13 d2 v10 a2 v13 o2 a2 v10 o3 e2
+6: v13 d4. v10 a8 a4. d8 v13 d4. v10 a8 a4. d8 v13 o2 e4. v10 b8 b4. e8 v13 a4. v10 o3 e8 e4. o2 a8
+6: v13 f+4. v10 o3 c+8 c+4. o2 f+8 v13 b4. v10 o3 f+8 f+4. o2 b8 v13 e4. v10 b8 b4. e8 v13 a4. v10 o3 e8 e4. o2 a8
+6: v13 g4. v10 o3 d8 d4. o2 g8 v13 g4. v10 o3 d8 d4. o2 g8 v13 f+4. v10 o3 c+8 c+4. o2 f+8 v13 b4. v10 o3 f+8 f+4. o2 b8
+6: v13 e4. v10 b8 b4. e8 v13 a4. v10 o3 e8 e4. o2 a8 v13 o3 d4. v10 a8 a4. d8 v13 o2 a4. v10 o3 e8 e4. o2 a8
+6: v13 o3 c4. v10 g8 g4. c8 v13 c4. v10 g8 g4. c8 v13 o2 d4. v10 a8 a4. d8 v13 g4. v10 o3 d8 d4. o2 g8
+6: v13 e4. v10 b8 b4. e8 v13 a4. v10 o3 e8 e4. o2 a8 v13 d4. v10 a8 a4. d8 v13 g4. v10 o3 d8 d4. o2 g8
+6: v13 o3 d2 v10 a2 v13 d2 v10 a2 v13 o2 e2 v10 b2 v13 a2 v10 o3 e2
+6: v13 o2 f+2 v10 o3 c+2 v13 o2 b2 v10 o3 f+2 v13 o2 e2 v10 b2 v13 a2 v10 o3 e2
+7: r1 r1 r1 r1
+7: @rim v12 o4 c8 r4 c8 @kick c8 r8 @rim c8 @kick c8 @rim c8 r4 c8 @kick c8 r8 @rim c8 @kick c8 @rim c8 r4 c8 @kick c8 r8 @rim c8 @kick c8 @rim c8 r4 c8 @kick c8 r8 @rim c8 @kick c8
+7: @rim c8 r4 c8 @kick c8 r8 @rim c8 @kick c8 @rim c8 r4 c8 @kick c8 r8 @rim c8 @kick c8 @rim c8 r4 c8 @kick c8 r8 @rim c8 @kick c8 @rim c8 r4 c8 @kick c8 @tom v9 c8 v11 c8 @rim v7 c8
+7: v12 c8 r4 c8 @kick c8 r8 @rim c8 @kick c8 @rim c8 r4 c8 @kick c8 r8 @rim c8 @kick c8 @rim c8 r4 c8 @kick c8 r8 @rim c8 @kick c8 @rim c8 r4 c8 @kick c8 r8 @rim c8 @kick c8
+7: @rim c8 r4 c8 @kick c8 r8 @rim c8 @kick c8 @rim c8 r4 c8 @kick c8 r8 @rim c8 @kick c8 @rim c8 r4 c8 @kick c8 r8 @rim c8 @kick c8 @rim c8 r4 c8 @kick c8 @tom v9 c8 v11 c8 @rim v7 c8
+7: v12 c8 r4 c8 @kick c8 r8 @rim c8 @kick c8 @rim c8 r4 c8 @kick c8 r8 @rim c8 @kick c8 @rim c8 r4 c8 @kick c8 r8 @rim c8 @kick c8 @rim c8 r4 c8 @kick c8 r8 @rim c8 @kick c8
+7: @rim c8 r4 c8 @kick c8 r8 @rim c8 @kick c8 @rim c8 r4 c8 @kick c8 r8 @rim c8 @kick c8 @rim c8 r4 c8 @kick c8 r8 @rim c8 @kick c8 @rim c8 r4 c8 @kick c8 @tom v9 c8 v11 c8 @rim v7 c8
+7: @kick v12 c8 r2 c8 r4 c8 r2 c8 r4 c8 r2 c8 r4 c8 r2 c8 r4
+7: c8 r2 c8 r4 c8 r2 c8 r4 c8 r2 c8 r4 c8 r2 c8 r4
+7: r1 r1 r1 r1
+7: r1 r1 r1 r1
+7: @rim c8 r4 c8 @kick c8 r8 @rim c8 @kick c8 @rim c8 r4 c8 @kick c8 r8 @rim c8 @kick c8 @rim c8 r4 c8 @kick c8 r8 @rim c8 @kick c8 @rim c8 r4 c8 @kick c8 r8 @rim c8 @kick c8
+7: @rim c8 r4 c8 @kick c8 r8 @rim c8 @kick c8 @rim c8 r4 c8 @kick c8 r8 @rim c8 @kick c8 @rim c8 r4 c8 @kick c8 r8 @rim c8 @kick c8 @rim c8 r4 c8 @kick c8 @tom v9 c8 v11 c8 @rim v7 c8
+7: v12 c8 r4 c8 @kick c8 r8 @rim c8 @kick c8 @rim c8 r4 c8 @kick c8 r8 @rim c8 @kick c8 @rim c8 r4 c8 @kick c8 r8 @rim c8 @kick c8 @rim c8 r4 c8 @kick c8 r8 @rim c8 @kick c8
+7: @rim c8 r4 c8 @kick c8 r8 @rim c8 @kick c8 @rim c8 r4 c8 @kick c8 r8 @rim c8 @kick c8 @rim c8 r4 c8 @kick c8 r8 @rim c8 @kick c8 @rim c8 r4 c8 @kick c8 @tom v9 c8 v11 c8 @rim v7 c8
+7: @kick v12 c8 r2 c8 r4 c8 r2 c8 r4 c8 r2 c8 r4 c8 r2 c8 r4
+7: c8 r2 c8 r4 c8 r2 c8 r4 c8 r2 c8 r4 c8 r2 c8 r4
+7: r1 r1 r1 r1
+7: r1 r1 r1 r1
+8: r4 @hat v8 o4 c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r8
+8: v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8
+8: v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8
+8: v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8
+8: v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8
+8: v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8
+8: v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8
+8: v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8
+8: v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8
+8: r1 r1 r1 r1
+8: r1 r1 r1 r1
+8: v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8
+8: v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8
+8: v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8
+8: v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8
+8: v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8
+8: v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8
+8: r4 c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r8
+8: r4 c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r8
+end
+
+# island: 68 bars, 177 s
+song island loop tempo=92
+1: r1 r1 r1 r1
+1: @horn v13 o4 d8 g8 b4 a8 g4. e8 g8 o5 c4 o4 b8 g4. d8 g8 b4 o5 d4 o4 b4 a2. r4
+1: b8 a8 g4 d8 g4. o5 c8 o4 b8 g4 e8 g4. f+4 a4 o5 c4 o4 a4 g2. r4
+1: @mallet d8 g8 b4 a8 g4. e8 g8 o5 c4 o4 b8 g4. d8 g8 b4 o5 d4 o4 b4 a2. r4
+1: b8 a8 g4 d8 g4. o5 c8 o4 b8 g4 e8 g4. f+4 a4 o5 c4 o4 a4 g2. r4
+1: @clarinet b4. g8 e2 o5 c4. o4 a8 e2 o5 c4 o4 a4 f+4 a4 b2. r4
+1: b8 b8 r8 g8 e2 o5 c8 c8 r8 o4 a8 e2 f+8 g8 a4 o5 c4 o4 a4 o5 d2 r2
+1: @horn o4 b4. g8 e2 o5 c4. o4 a8 e2 o5 c4 o4 a4 f+4 a4 b2. r4
+1: b8 b8 r8 g8 e2 o5 c8 c8 r8 o4 a8 e2 f+8 g8 a4 o5 c4 o4 a4 o5 d2 r2
+1: r1 r1 r1 r1
+1: r1 r1 r1 r1
+1: @flute o4 d8 g8 b4 a8 g4. e8 g8 o5 c4 o4 b8 g4. d8 g8 b4 o5 d4 o4 b4 a2. r4
+1: b8 a8 g4 d8 g4. o5 c8 o4 b8 g4 e8 g4. f+4 a4 o5 c4 o4 a4 g2. r4
+1: @piano2 b4. g8 e2 o5 c4. o4 a8 e2 o5 c4 o4 a4 f+4 a4 b2. r4
+1: b8 b8 r8 g8 e2 o5 c8 c8 r8 o4 a8 e2 f+8 g8 a4 o5 c4 o4 a4 o5 d2 r2
+1: @horn o4 c8 f8 a4 g8 f4. d8 f8 a+4 a8 f4. c8 f8 a4 o5 c4 o4 a4 g2. r4
+1: a8 g8 f4 c8 f4. a+8 a8 f4 d8 f4. e4 g4 a+4 g4 f2. r4
+2: r1 r1 r1 r1
+2: r1 r1 r1 r1
+2: r1 r1 r1 r1
+2: @mallet v10 o3 b8 o4 e8 g4 e8 e4. c8 e8 a4 g8 e4. o3 b8 o4 e8 g4 b4 g4 f+2. r4
+2: g8 e8 e4 o3 b8 o4 e4. a8 g8 e4 c8 e4. d4 f+4 a4 f+4 e2. r4
+2: @strings v9 d1 c1 c1 o3 b1
+2: o4 d1 c1 c1 c1
+2: @horn v10 g4. e8 o3 b2 o4 a4. e8 c2 a4 f+4 d4 f+4 g2. r4
+2: g8 g8 r8 e8 o3 b2 o4 a8 a8 r8 e8 c2 d8 d8 f+4 a4 f+4 a2 r2
+2: r1 r1 r1 r1
+2: r1 r1 r1 r1
+2: r4. @mallet v6 d8 g8 b4 a8 g4. e8 g8 o5 c4 o4 b8 g4. d8 g8 b4 o5 d4 o4 b4 a2.
+2: r4 b8 a8 g4 d8 g4. o5 c8 o4 b8 g4 e8 g4. f+4 a4 o5 c4 o4 a4 g2&g8
+2: @choir v9 d1 c1 c1 o3 b1
+2: o4 d1 c1 c1 c1
+2: @clarinet v10 o3 a8 o4 d8 f4 d8 d4. o3 a+8 o4 d8 g4 f8 d4. o3 a8 o4 d8 f4 a4 f4 e2. r4
+2: f8 d8 d4 o3 a8 o4 d4. g8 f8 d4 o3 a+8 o4 d4. c4 e4 g4 e4 d2. r4
+3: r4 @organ v10 o3 g8 r4. g8 r4. g8 r4. g8 r4. g8 r4. g8 r4. f+8 r4. f+8 r8
+3: r4 g8 r4. g8 r4. g8 r4. g8 r4. g8 r4. g8 r4. f+8 r4. f+8 r8
+3: r4 g8 r4. g8 r4. g8 r4. g8 r4. a8 r4. a8 r4. b8 r4. b8 r8
+3: r4 b8 r4. b8 r4. o4 c8 r4. c8 r4. o3 b8 r4. b8 r4. a8 r4. a8 r8
+3: r4 b8 r4. b8 r4. o4 c8 r4. c8 r4. o3 a8 r4. a8 r4. b8 r4. b8 r8
+3: r4 @guitar b8 r4. b8 r4. o4 c8 r4. c8 r4. o3 a8 r4. a8 r4. b8 r4. b8 r8
+3: r4 b8 r4. b8 r4. o4 c8 r4. c8 r4. o3 a8 r4. a8 r4. a8 r4. a8 r8
+3: r8 @organ b8 r8 b8 r8 b8 r8 b8 r8 o4 c8 r8 c8 r8 c8 r8 c8 r8 o3 a8 r8 a8 r8 a8 r8 a8 r8 b8 r8 b8 r8 b8 r8 b8
+3: r8 b8 r8 b8 r8 b8 r8 b8 r8 o4 c8 r8 c8 r8 c8 r8 c8 r8 o3 a8 r8 a8 r8 a8 r8 a8 r8 a8 r8 a8 r8 a8 r8 a8
+3: @mallet v11 b8 v8 o4 d8 g8 d8 v11 o3 b8 v8 o4 d8 g8 d8 v11 c8 v8 e8 g8 e8 v11 c8 v8 e8 g8 e8 v11 o3 b8 v8 o4 d8 g8 d8 v11 o3 b8 v8 o4 d8 g8 d8 v11 o3 a8 v8 o4 c8 f+8 c8 v11 o3 a8 v8 o4 c8 f+8 c8
+3: v11 o3 b8 v8 o4 d8 g8 d8 v11 o3 b8 v8 o4 d8 g8 d8 v11 c8 v8 e8 g8 e8 v11 c8 v8 e8 g8 e8 v11 o3 a8 v8 o4 c8 f+8 c8 v11 o3 a8 v8 o4 c8 f+8 c8 v11 o3 b8 v8 o4 d8 g8 d8 v11 o3 b8 v8 o4 d8 g8 d8
+3: r4 @guitar v10 o3 b8 r4. b8 r4. o4 c8 r4. c8 r4. o3 b8 r4. b8 r4. a8 r4. a8 r8
+3: r4 b8 r4. b8 r4. o4 c8 r4. c8 r4. o3 a8 r4. a8 r4. b8 r4. b8 r8
+3: r4 @organ b8 r4. b8 r4. o4 c8 r4. c8 r4. o3 a8 r4. a8 r4. b8 r4. b8 r8
+3: r4 b8 r4. b8 r4. o4 c8 r4. c8 r4. o3 a8 r4. a8 r4. a8 r4. a8 r8
+3: r4 a8 r4. a8 r4. a+8 r4. a+8 r4. a8 r4. a8 r4. g8 r4. g8 r8
+3: r4 a8 r4. a8 r4. a+8 r4. a+8 r4. g8 r4. g8 r4. a8 r4. a8 r8
+4: r4 @organ v10 o3 b8 r4. b8 r4. o4 c8 r4. c8 r4. o3 b8 r4. b8 r4. a8 r4. a8 r8
+4: r4 b8 r4. b8 r4. o4 c8 r4. c8 r4. o3 b8 r4. b8 r4. a8 r4. a8 r8
+4: r4 b8 r4. b8 r4. o4 c8 r4. c8 r4. c8 r4. c8 r4. d8 r4. d8 r8
+4: r4 d8 r4. d8 r4. e8 r4. e8 r4. d8 r4. d8 r4. c8 r4. c8 r8
+4: r4 d8 r4. d8 r4. e8 r4. e8 r4. c8 r4. c8 r4. d8 r4. d8 r8
+4: r4 @guitar d8 r4. d8 r4. e8 r4. e8 r4. c8 r4. c8 r4. d8 r4. d8 r8
+4: r4 d8 r4. d8 r4. e8 r4. e8 r4. c8 r4. c8 r4. c8 r4. c8 r8
+4: r8 @organ d8 r8 d8 r8 d8 r8 d8 r8 e8 r8 e8 r8 e8 r8 e8 r8 c8 r8 c8 r8 c8 r8 c8 r8 d8 r8 d8 r8 d8 r8 d8
+4: r8 d8 r8 d8 r8 d8 r8 d8 r8 e8 r8 e8 r8 e8 r8 e8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8
+4: v6 d1 e1 d1 c1
+4: d1 e1 c1 d1
+4: r4 @guitar v10 d8 r4. d8 r4. e8 r4. e8 r4. d8 r4. d8 r4. c8 r4. c8 r8
+4: r4 d8 r4. d8 r4. e8 r4. e8 r4. c8 r4. c8 r4. d8 r4. d8 r8
+4: r4 @organ d8 r4. d8 r4. e8 r4. e8 r4. c8 r4. c8 r4. d8 r4. d8 r8
+4: r4 d8 r4. d8 r4. e8 r4. e8 r4. c8 r4. c8 r4. c8 r4. c8 r8
+4: r4 c8 r4. c8 r4. d8 r4. d8 r4. c8 r4. c8 r4. o3 a+8 r4. a+8 r8
+4: r4 o4 c8 r4. c8 r4. d8 r4. d8 r4. o3 a+8 r4. a+8 r4. o4 c8 r4. c8 r8
+5: r4 @organ v10 o4 d8 r4. d8 r4. e8 r4. e8 r4. d8 r4. d8 r4. c8 r4. c8 r8
+5: r4 d8 r4. d8 r4. e8 r4. e8 r4. d8 r4. d8 r4. c8 r4. c8 r8
+5: r4 d8 r4. d8 r4. e8 r4. e8 r4. f+8 r4. f+8 r4. g8 r4. g8 r8
+5: r4 g8 r4. g8 r4. g8 r4. g8 r4. g8 r4. g8 r4. f+8 r4. f+8 r8
+5: r4 g8 r4. g8 r4. g8 r4. g8 r4. f+8 r4. f+8 r4. g8 r4. g8 r8
+5: r4 @guitar g8 r4. g8 r4. g8 r4. g8 r4. f+8 r4. f+8 r4. g8 r4. g8 r8
+5: r4 g8 r4. g8 r4. g8 r4. g8 r4. f+8 r4. f+8 r4. f+8 r4. f+8 r8
+5: r8 @organ g8 r8 g8 r8 g8 r8 g8 r8 g8 r8 g8 r8 g8 r8 g8 r8 f+8 r8 f+8 r8 f+8 r8 f+8 r8 g8 r8 g8 r8 g8 r8 g8
+5: r8 g8 r8 g8 r8 g8 r8 g8 r8 g8 r8 g8 r8 g8 r8 g8 r8 f+8 r8 f+8 r8 f+8 r8 f+8 r8 f+8 r8 f+8 r8 f+8 r8 f+8
+5: v6 g1 g1 g1 f+1
+5: g1 g1 f+1 g1
+5: r4 @guitar v10 g8 r4. g8 r4. g8 r4. g8 r4. g8 r4. g8 r4. f+8 r4. f+8 r8
+5: r4 g8 r4. g8 r4. g8 r4. g8 r4. f+8 r4. f+8 r4. g8 r4. g8 r8
+5: r4 @organ g8 r4. g8 r4. g8 r4. g8 r4. f+8 r4. f+8 r4. g8 r4. g8 r8
+5: r4 g8 r4. g8 r4. g8 r4. g8 r4. f+8 r4. f+8 r4. f+8 r4. f+8 r8
+5: r4 f8 r4. f8 r4. f8 r4. f8 r4. f8 r4. f8 r4. e8 r4. e8 r8
+5: r4 f8 r4. f8 r4. f8 r4. f8 r4. e8 r4. e8 r4. f8 r4. f8 r8
+6: @bass v13 o2 g4 r8 v10 g8 o3 d4 g8 r8 v13 c4 r8 v10 c8 g4 o4 c8 r8 v13 o2 g4 r8 v10 g8 o3 d4 g8 r8 v13 d4 r8 v10 d8 a4 o4 d8 r8
+6: v13 o2 g4 r8 v10 g8 o3 d4 g8 r8 v13 c4 r8 v10 c8 g4 o4 c8 r8 v13 o2 g4 r8 v10 g8 o3 d4 g8 r8 v13 d4 r8 v10 d8 a4 o4 d8 r8
+6: v13 o2 g4 r8 v10 g8 o3 d4 g8 r8 v13 c4 r8 v10 c8 g4 o4 c8 r8 v13 o3 d4 r8 v10 d8 a4 o4 d8 r8 v13 o2 g4 r8 v10 g8 o3 d4 g8 r8
+6: v13 o2 g4 r8 v10 g8 o3 d4 g8 r8 v13 c4 r8 v10 c8 g4 o4 c8 r8 v13 o2 g4 r8 v10 g8 o3 d4 g8 r8 v13 d4 r8 v10 d8 a4 o4 d8 r8
+6: v13 o2 g4 r8 v10 g8 o3 d4 g8 r8 v13 c4 r8 v10 c8 g4 o4 c8 r8 v13 o3 d4 r8 v10 d8 a4 o4 d8 r8 v13 o2 g4 r8 v10 g8 o3 d4 g8 r8
+6: v13 o2 e4 r8 v10 e8 b4 o3 e8 r8 v13 o2 a4 r8 v10 a8 o3 e4 a8 r8 v13 d4 r8 v10 d8 a4 o4 d8 r8 v13 o2 g4 r8 v10 g8 o3 d4 g8 r8
+6: v13 o2 e4 r8 v10 e8 b4 o3 e8 r8 v13 o2 a4 r8 v10 a8 o3 e4 a8 r8 v13 d4 r8 v10 d8 a4 o4 d8 r8 v13 o3 d4 r8 v10 d8 a4 o4 d8 r8
+6: v13 o2 e4 r8 v10 e8 b4 o3 e8 r8 v13 o2 a4 r8 v10 a8 o3 e4 a8 r8 v13 d4 r8 v10 d8 a4 o4 d8 r8 v13 o2 g4 r8 v10 g8 o3 d4 g8 r8
+6: v13 o2 e4 r8 v10 e8 b4 o3 e8 r8 v13 o2 a4 r8 v10 a8 o3 e4 a8 r8 v13 d4 r8 v10 d8 a4 o4 d8 r8 v13 o3 d4 r8 v10 d8 a4 o4 d8 r8
+6: v13 o2 g1 o3 c1 o2 g1 o3 d1
+6: o2 g1 o3 c1 d1 o2 g1
+6: g4 r8 v10 g8 o3 d4 g8 r8 v13 c4 r8 v10 c8 g4 o4 c8 r8 v13 o2 g4 r8 v10 g8 o3 d4 g8 r8 v13 d4 r8 v10 d8 a4 o4 d8 r8
+6: v13 o2 g4 r8 v10 g8 o3 d4 g8 r8 v13 c4 r8 v10 c8 g4 o4 c8 r8 v13 o3 d4 r8 v10 d8 a4 o4 d8 r8 v13 o2 g4 r8 v10 g8 o3 d4 g8 r8
+6: v13 o2 e4 r8 v10 e8 b4 o3 e8 r8 v13 o2 a4 r8 v10 a8 o3 e4 a8 r8 v13 d4 r8 v10 d8 a4 o4 d8 r8 v13 o2 g4 r8 v10 g8 o3 d4 g8 r8
+6: v13 o2 e4 r8 v10 e8 b4 o3 e8 r8 v13 o2 a4 r8 v10 a8 o3 e4 a8 r8 v13 d4 r8 v10 d8 a4 o4 d8 r8 v13 o3 d4 r8 v10 d8 a4 o4 d8 r8
+6: v13 o2 f4 r8 v10 f8 o3 c4 f8 r8 v13 o2 a+4 r8 v10 a+8 o3 f4 a+8 r8 v13 o2 f4 r8 v10 f8 o3 c4 f8 r8 v13 c4 r8 v10 c8 g4 o4 c8 r8
+6: v13 o2 f4 r8 v10 f8 o3 c4 f8 r8 v13 o2 a+4 r8 v10 a+8 o3 f4 a+8 r8 v13 c4 r8 v10 c8 g4 o4 c8 r8 v13 o2 f4 r8 v10 f8 o3 c4 f8 r8
+7: r2 @snare v12 o4 c8 r2. r8 c8 r2. r8 c8 r2. r8 c8 @tom v9 c8 v11 c8 @snare v7 c8
+7: r2 v12 c8 r2. r8 c8 r2. r8 c8 r2. r8 c8 r4.
+7: r2 c8 r2. r8 c8 r2. r8 c8 r2. r8 c8 @tom v9 c8 v11 c8 @snare v7 c8
+7: r2 v12 c8 r2. r8 c8 r2. r8 c8 r2. r8 c8 r4.
+7: r2 c8 r2. r8 c8 r2. r8 c8 r2. r8 c8 @tom v9 c8 v11 c8 @snare v7 c8
+7: r2 v12 c8 r2. r8 c8 r2. r8 c8 r2. r8 c8 r4.
+7: r2 c8 r2. r8 c8 r2. r8 c8 r2. r8 c8 @tom v9 c8 v11 c8 @snare v7 c8
+7: r2 v12 c8 r2. r8 c8 r2. r8 c8 r2. r8 c8 r4.
+7: r2 c8 r2. r8 c8 r2. r8 c8 r2. r8 c8 @tom v9 c8 v11 c8 @snare v7 c8
+7: r1 r1 r1 r1
+7: r1 r1 r1 r1
+7: r2 @rim v12 c8 r2. r8 c8 r2. r8 c8 r2. r8 c8 r4.
+7: r2 c8 r2. r8 c8 r2. r8 c8 r2. r8 c8 @tom v9 c8 v11 c8 @rim v7 c8
+7: r2 @snare v12 c8 r2. r8 c8 r2. r8 c8 r2. r8 c8 r4.
+7: r2 c8 r2. r8 c8 r2. r8 c8 r2. r8 c8 @tom v9 c8 v11 c8 @snare v7 c8
+7: r2 v12 c8 r2. r8 c8 r2. r8 c8 r2. r8 c8 r4.
+7: r2 c8 r2. r8 c8 r2. r8 c8 r2. r8 c8 @tom v9 c8 v11 c8 @snare v7 c8
+8: @hat v12 o4 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8
+8: v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8
+8: v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8
+8: v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8
+8: v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8
+8: v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8
+8: v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8
+8: v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8
+8: v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8
+8: r4 c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r8
+8: r4 c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r8
+8: v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8
+8: v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8
+8: v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8
+8: v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8
+8: v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8
+8: v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8 v12 c8 r8 v8 c8 c8
+end
+
+# tiptoe: 68 bars, 157 s
+song tiptoe loop tempo=104
+1: r1 r1 r1 r1
+1: @clarinet v13 o4 e6 r12 g6 a12 a+6 b3 r4 o5 d6 o4 b12 a+6 a3 g6 r12 e6 g12 o5 c4 o4 b4 a6 f+12 d+2.
+1: e6 r12 g6 a12 a+6 b3 o5 c4 o4 a6 e12 g2 g4 e4 c4 e4 d+2 f+4 r4
+1: @mallet e6 r12 g6 a12 a+6 b3 r4 o5 d6 o4 b12 a+6 a3 g6 r12 e6 g12 o5 c4 o4 b4 a6 f+12 d+2.
+1: e6 r12 g6 a12 a+6 b3 o5 c4 o4 a6 e12 g2 g4 e4 c4 e4 d+2 f+4 r4
+1: @flute o5 c4.&c24 o4 b12 a2 b4.&b24 a12 f+2 g4.&g24 f+12 e2 g+4 b4 o5 d2
+1: c6 c12 r6 o4 a12 e2 d+4 f+4 a2 g4 e2. r1
+1: r1 r1 r1 r1
+1: r1 r1 r1 r1
+1: @horn o5 c4.&c24 o4 b12 a2 b4.&b24 a12 f+2 g4.&g24 f+12 e2 g+4 b4 o5 d2
+1: c6 c12 r6 o4 a12 e2 d+4 f+4 a2 g4 e2. r1
+1: @piano2 e6 r12 g6 a12 a+6 b3 r4 o5 d6 o4 b12 a+6 a3 g6 r12 e6 g12 o5 c4 o4 b4 a6 f+12 d+2.
+1: e6 r12 g6 a12 a+6 b3 o5 c4 o4 a6 e12 g2 g4 e4 c4 e4 d+2 f+4 r4
+1: @clarinet o5 c4.&c24 o4 b12 a2 b4.&b24 a12 f+2 g4.&g24 f+12 e2 g+4 b4 o5 d2
+1: c6 c12 r6 o4 a12 e2 d+4 f+4 a2 g4 e2. r1
+1: @horn d6 r12 f6 g12 g+6 a3 r4 o5 c6 o4 a12 g+6 g3 f6 r12 d6 f12 a+4 a4 g6 e12 c+2.
+1: d6 r12 f6 g12 g+6 a3 a+4 g6 d12 f2 f4 d4 o3 a+4 o4 d4 c+2 e4 r4
+2: r1 r1 r1 r1
+2: r1 r1 r1 r1
+2: r1 r1 r1 r1
+2: @clarinet v10 o3 e6 r12 g6 a12 a+6 b3 r4 o4 d6 o3 b12 a+6 a3 g6 r12 e6 g12 o4 c4 o3 b4 a6 f+12 d+2.
+2: e6 r12 g6 a12 a+6 b3 o4 c4 o3 a6 e12 g2 g4 e4 c4 e4 d+2 f+4 r4
+2: @strings v9 o4 g1 a1 g1 g+1
+2: g1 a1 g1 a1
+2: r1 r1 r1 r1
+2: r1 r1 r1 r1
+2: @choir g1 a1 g1 g+1
+2: g1 a1 g1 a1
+2: r4. r24 @mallet v6 e12 r6 g12 a6 a+12 b4.&b24 r4 o5 d12 o4 b6 a+12 a4.&a24 g12 r6 e12 g6 o5 c4 o4 b4 a12 f+6 d+2.
+2: e12 r6 g12 a6 a+12 b4.&b24 o5 c4 o4 a12 e6 g2 g4 e4 c4 e4 d+2 f+12
+2: @flute v10 a4.&a24 g12 e2 f+4.&f+24 f+12 d+2 e4.&e24 d12 o3 b2 o4 e4 g+4 b2
+2: a6 a12 r6 e12 c2 o3 b4 o4 d+4 f+2 e4 o3 b2. r1
+2: @piano2 d6 r12 f6 g12 g+6 a3 r4 o4 c6 o3 a12 g+6 g3 f6 r12 d6 f12 a+4 a4 g6 e12 c+2.
+2: d6 r12 f6 g12 g+6 a3 a+4 g6 d12 f2 f4 d4 o2 a+4 o3 d4 c+2 e4 r4
+3: r1 r1 r1 r1
+3: @guitar v10 o3 g6 r2 g12 r4 g6 r2 g12 r4 g6 r2 g12 r4 f+6 r2 f+12 r4
+3: g6 r2 g12 r4 g6 r2 g12 r4 g6 r2 g12 r4 f+6 r2 f+12 r4
+3: @piano g6 r2 g12 r4 g6 r2 g12 r4 g6 r2 g12 r4 f+6 r2 f+12 r4
+3: g6 r2 g12 r4 g6 r2 g12 r4 g6 r2 g12 r4 f+6 r2 f+12 r4
+3: g4 r6 g12 r2 f+4 r6 f+12 r2 g4 r6 g12 r2 g+4 r6 g+12 r2
+3: g4 r6 g12 r2 f+4 r6 f+12 r2 g4 r6 g12 r2 f+4 r6 f+12 r2
+3: @guitar v11 g6 v8 b12 o4 d6 o3 b12 v11 g6 v8 b12 o4 d6 o3 b12 v11 g6 v8 b12 o4 d6 o3 b12 v11 g6 v8 b12 o4 d6 o3 b12 v11 g6 v8 b12 o4 e6 o3 b12 v11 g6 v8 b12 o4 e6 o3 b12 v11 f+6 v8 a12 o4 d+6 o3 a12 v11 f+6 v8 a12 o4 d+6 o3 a12
+3: v11 g6 v8 b12 o4 d6 o3 b12 v11 g6 v8 b12 o4 d6 o3 b12 v11 g6 v8 o4 c12 e6 c12 v11 o3 g6 v8 o4 c12 e6 c12 v11 o3 g6 v8 b12 o4 e6 o3 b12 v11 g6 v8 b12 o4 e6 o3 b12 v11 f+6 v8 a12 o4 d+6 o3 a12 v11 f+6 v8 a12 o4 d+6 o3 a12
+3: @strings v10 g1 f+1 g1 g+1
+3: g1 f+1 g1 f+1
+3: @organ g6 r2 g12 r4 g6 r2 g12 r4 g6 r2 g12 r4 f+6 r2 f+12 r4
+3: g6 r2 g12 r4 g6 r2 g12 r4 g6 r2 g12 r4 f+6 r2 f+12 r4
+3: @guitar g4 r6 g12 r2 f+4 r6 f+12 r2 g4 r6 g12 r2 g+4 r6 g+12 r2
+3: g4 r6 g12 r2 f+4 r6 f+12 r2 g4 r6 g12 r2 f+4 r6 f+12 r2
+3: @piano f6 r2 f12 r4 f6 r2 f12 r4 f6 r2 f12 r4 e6 r2 e12 r4
+3: f6 r2 f12 r4 f6 r2 f12 r4 f6 r2 f12 r4 e6 r2 e12 r4
+4: r1 r1 r1 r1
+4: @guitar v10 o3 b6 r2 b12 r4 b6 r2 b12 r4 b6 r2 b12 r4 a6 r2 a12 r4
+4: b6 r2 b12 r4 o4 c6 r2 c12 r4 o3 b6 r2 b12 r4 a6 r2 a12 r4
+4: @piano b6 r2 b12 r4 b6 r2 b12 r4 b6 r2 b12 r4 a6 r2 a12 r4
+4: b6 r2 b12 r4 o4 c6 r2 c12 r4 o3 b6 r2 b12 r4 a6 r2 a12 r4
+4: o4 c4 r6 c12 r2 o3 a4 r6 a12 r2 b4 r6 b12 r2 b4 r6 b12 r2
+4: o4 c4 r6 c12 r2 o3 a4 r6 a12 r2 b4 r6 b12 r2 a4 r6 a12 r2
+4: @choir v6 b1 b1 b1 a1
+4: b1 o4 c1 o3 b1 a1
+4: @strings v10 o4 c1 o3 a1 b1 b1
+4: o4 c1 o3 a1 b1 a1
+4: @organ b6 r2 b12 r4 b6 r2 b12 r4 b6 r2 b12 r4 a6 r2 a12 r4
+4: b6 r2 b12 r4 o4 c6 r2 c12 r4 o3 b6 r2 b12 r4 a6 r2 a12 r4
+4: @guitar o4 c4 r6 c12 r2 o3 a4 r6 a12 r2 b4 r6 b12 r2 b4 r6 b12 r2
+4: o4 c4 r6 c12 r2 o3 a4 r6 a12 r2 b4 r6 b12 r2 a4 r6 a12 r2
+4: @piano a6 r2 a12 r4 a6 r2 a12 r4 a6 r2 a12 r4 g6 r2 g12 r4
+4: a6 r2 a12 r4 a+6 r2 a+12 r4 a6 r2 a12 r4 g6 r2 g12 r4
+5: r1 r1 r1 r1
+5: @guitar v10 o4 d6 r2 d12 r4 d6 r2 d12 r4 e6 r2 e12 r4 d+6 r2 d+12 r4
+5: d6 r2 d12 r4 e6 r2 e12 r4 e6 r2 e12 r4 d+6 r2 d+12 r4
+5: @piano d6 r2 d12 r4 d6 r2 d12 r4 e6 r2 e12 r4 d+6 r2 d+12 r4
+5: d6 r2 d12 r4 e6 r2 e12 r4 e6 r2 e12 r4 d+6 r2 d+12 r4
+5: e4 r6 e12 r2 d+4 r6 d+12 r2 d4 r6 d12 r2 d4 r6 d12 r2
+5: e4 r6 e12 r2 d+4 r6 d+12 r2 d4 r6 d12 r2 d+4 r6 d+12 r2
+5: @choir v6 d1 d1 e1 d+1
+5: d1 e1 e1 d+1
+5: @strings v10 e1 d+1 d1 d1
+5: e1 d+1 d1 d+1
+5: @organ d6 r2 d12 r4 d6 r2 d12 r4 e6 r2 e12 r4 d+6 r2 d+12 r4
+5: d6 r2 d12 r4 e6 r2 e12 r4 e6 r2 e12 r4 d+6 r2 d+12 r4
+5: @guitar e4 r6 e12 r2 d+4 r6 d+12 r2 d4 r6 d12 r2 d4 r6 d12 r2
+5: e4 r6 e12 r2 d+4 r6 d+12 r2 d4 r6 d12 r2 d+4 r6 d+12 r2
+5: @piano c6 r2 c12 r4 c6 r2 c12 r4 d6 r2 d12 r4 c+6 r2 c+12 r4
+5: c6 r2 c12 r4 d6 r2 d12 r4 d6 r2 d12 r4 c+6 r2 c+12 r4
+6: @bass v13 o2 e4 v11 g4 v13 b4 v11 d+4 v13 e4 v11 g4 v13 b4 v11 c+4 v13 o3 c4 v11 e4 v13 g4 v11 c4 v13 o2 b4 v11 o3 d+4 v13 f+4 v11 d+4
+6: v13 o2 e4 v11 g4 v13 b4 v11 d+4 v13 e4 v11 g4 v13 b4 v11 c+4 v13 o3 c4 v11 e4 v13 g4 v11 c4 v13 o2 b4 v11 o3 d+4 v13 f+4 v11 d+4
+6: v13 o2 e4 v11 g4 v13 b4 v11 g+4 v13 a4 v11 o3 c4 v13 e4 v11 o2 b4 v13 o3 c4 v11 e4 v13 g4 v11 c4 v13 o2 b4 v11 o3 d+4 v13 f+4 v11 d+4
+6: v13 o2 e4 v11 g4 v13 b4 v11 d+4 v13 e4 v11 g4 v13 b4 v11 c+4 v13 o3 c4 v11 e4 v13 g4 v11 c4 v13 o2 b4 v11 o3 d+4 v13 f+4 v11 d+4
+6: v13 o2 e4 v11 g4 v13 b4 v11 g+4 v13 a4 v11 o3 c4 v13 e4 v11 o2 b4 v13 o3 c4 v11 e4 v13 g4 v11 c4 v13 o2 b4 v11 o3 d+4 v13 f+4 v11 d+4
+6: v13 o2 a4 v11 o3 c4 v13 e4 v11 o2 a+4 v13 b4 v11 o3 d+4 v13 f+4 v11 d+4 v13 o2 e4 v11 g4 v13 b4 v11 d+4 v13 e4 v11 g+4 v13 b4 v11 g+4
+6: v13 a4 v11 o3 c4 v13 e4 v11 o2 a+4 v13 b4 v11 o3 d+4 v13 f+4 v11 d+4 v13 o2 e4 v11 g4 v13 b4 v11 c4 v13 b4 v11 o3 d+4 v13 f+4 v11 o2 a+4
+6: v13 e2 v10 b2 v13 e2 v10 b2 v13 o3 c2 v10 g2 v13 o2 b2 v10 o3 f+2
+6: v13 o2 e2 v10 b2 v13 a2 v10 o3 e2 v13 c2 v10 g2 v13 o2 b2 v10 o3 f+2
+6: v13 o2 a2 v10 o3 e2 v13 o2 b2 v10 o3 f+2 v13 o2 e2 v10 b2 v13 e2 v10 b2
+6: v13 a2 v10 o3 e2 v13 o2 b2 v10 o3 f+2 v13 o2 e2 v10 b2 v13 b2 v10 o3 f+2
+6: v13 o2 e4 v11 g4 v13 b4 v11 d+4 v13 e4 v11 g4 v13 b4 v11 c+4 v13 o3 c4 v11 e4 v13 g4 v11 c4 v13 o2 b4 v11 o3 d+4 v13 f+4 v11 d+4
+6: v13 o2 e4 v11 g4 v13 b4 v11 g+4 v13 a4 v11 o3 c4 v13 e4 v11 o2 b4 v13 o3 c4 v11 e4 v13 g4 v11 c4 v13 o2 b4 v11 o3 d+4 v13 f+4 v11 d+4
+6: v13 o2 a4 v11 o3 c4 v13 e4 v11 o2 a+4 v13 b4 v11 o3 d+4 v13 f+4 v11 d+4 v13 o2 e4 v11 g4 v13 b4 v11 d+4 v13 e4 v11 g+4 v13 b4 v11 g+4
+6: v13 a4 v11 o3 c4 v13 e4 v11 o2 a+4 v13 b4 v11 o3 d+4 v13 f+4 v11 d+4 v13 o2 e4 v11 g4 v13 b4 v11 c4 v13 b4 v11 o3 d+4 v13 f+4 v11 o2 a+4
+6: v13 d4 v11 f4 v13 a4 v11 c+4 v13 d4 v11 f4 v13 a4 v11 o1 b4 v13 o2 a+4 v11 o3 d4 v13 f4 v11 o2 a+4 v13 a4 v11 o3 c+4 v13 e4 v11 c+4
+6: v13 o2 d4 v11 f4 v13 a4 v11 f+4 v13 g4 v11 a+4 v13 o3 d4 v11 o2 a4 v13 a+4 v11 o3 d4 v13 f4 v11 o2 a+4 v13 a4 v11 o3 c+4 v13 e4 v11 c+4
+7: r1 r1 r1 r1
+7: @kick v12 o4 c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12
+7: @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r4 @tom v9 c12 v11 c6 @snare v7 c12
+7: @kick v12 c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12
+7: @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r4 @tom v9 c12 v11 c6 @snare v7 c12
+7: @kick v12 c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12
+7: @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r4 @tom v9 c12 v11 c6 @snare v7 c12
+7: r1 r1 r1 r1
+7: r1 r1 r1 r1
+7: @kick v12 c6 r2 c12 r4 c6 r2 c12 r4 c6 r2 c12 r4 c6 r2 c12 r4
+7: c6 r2 c12 r4 c6 r2 c12 r4 c6 r2 c12 r4 c6 r2 c12 r4
+7: c6 r12 @rim c6 r3 c6 r12 @kick c6 r12 @rim c6 r3 c6 r12 @kick c6 r12 @rim c6 r3 c6 r12 @kick c6 r12 @rim c6 r3 c6 r12
+7: @kick c6 r12 @rim c6 r3 c6 r12 @kick c6 r12 @rim c6 r3 c6 r12 @kick c6 r12 @rim c6 r3 c6 r12 @kick c6 r12 @rim c6 r4 @tom v9 c12 v11 c6 @rim v7 c12
+7: @kick v12 c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12
+7: @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r4 @tom v9 c12 v11 c6 @snare v7 c12
+7: @kick v12 c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12
+7: @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r3 c6 r12 @kick c6 r12 @snare c6 r4 @tom v9 c12 v11 c6 @snare v7 c12
+8: r4 @hat v8 o4 c6 r3 c6 r3 c6 r3 c6 r3 c6 r3 c6 r3 c6 r3 c6 r12
+8: v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12
+8: v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12
+8: v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12
+8: v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12
+8: v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12
+8: v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12
+8: r4 c6 r3 c6 r3 c6 r3 c6 r3 c6 r3 c6 r3 c6 r3 c6 r12
+8: r4 c6 r3 c6 r3 c6 r3 c6 r3 c6 r3 c6 r3 c6 r3 c6 r12
+8: v12 c6 r12 v8 c6 r12 v12 c6 r12 v8 c6 r12 v12 c6 r12 v8 c6 r12 v12 c6 r12 v8 c6 r12 v12 c6 r12 v8 c6 r12 v12 c6 r12 v8 c6 r12 v12 c6 r12 v8 c6 r12 v12 c6 r12 v8 c6 r12
+8: v12 c6 r12 v8 c6 r12 v12 c6 r12 v8 c6 r12 v12 c6 r12 v8 c6 r12 v12 c6 r12 v8 c6 r12 v12 c6 r12 v8 c6 r12 v12 c6 r12 v8 c6 r12 v12 c6 r12 v8 c6 r12 v12 c6 r12 v8 c6 r12
+8: v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12
+8: v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12
+8: v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12
+8: v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12
+8: v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12
+8: v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12 v12 c6 r12 v8 c6 c12
+end
+
+# ponder: 48 bars, 160 s
+song ponder loop tempo=72
+1: r1 r1 r1 r1
+1: r1 r1 r1 r1
+1: @flute v13 o4 a2 o5 c2 o4 a2. f4 d2 f2 e1
+1: o5 c2 o4 a2 f2. a4 a+2 a4 g4 g1
+1: @piano2 o5 d2. c4 c2 o4 a2 a+2 g2 a1
+1: f4 a4 a+2 a2 g4 e4 d2 f2 e1
+1: @mallet a2 o5 c2 o4 a2. f4 d2 f2 e1
+1: o5 c2 o4 a2 f2. a4 a+2 a4 g4 g1
+1: r1 r1 r1 r1
+1: r1 r1 r1 r1
+1: @clarinet a2 o5 c2 o4 a2. f4 d2 f2 e1
+1: o5 c2 o4 a2 f2. a4 a+2 a4 g4 g1
+2: r1 r1 r1 r1
+2: r1 r1 r1 r1
+2: r1 r1 r1 r1
+2: r1 r1 r1 r1
+2: @choir v9 o4 d1 c1 f1 e1
+2: d1 c1 f1 e1
+2: r4. @flute v6 a2 o5 c2 o4 a2. f4 d2 f2 e1
+2: o5 c2 o4 a2 f2. a4 a+2 a4 g4 g1
+2: r1 r1 r1 r2 r8
+2: r1 r1 r1 r1
+2: @strings v9 e1 f1 d1 e1
+2: g1 f1 f1 e1
+3: @piano v11 o3 a8 v8 o4 c8 e8 c8 v11 o3 a8 v8 o4 c8 e8 c8 v11 o3 a8 v8 o4 c8 f8 c8 v11 o3 a8 v8 o4 c8 f8 c8 v11 o3 a8 v8 o4 d8 f8 d8 v11 o3 a8 v8 o4 d8 f8 d8 v11 o3 a+8 v8 o4 e8 g8 e8 v11 o3 a+8 v8 o4 e8 g8 e8
+3: v11 c8 v8 e8 g8 e8 v11 c8 v8 e8 g8 e8 v11 o3 a8 v8 o4 c8 f8 c8 v11 o3 a8 v8 o4 c8 f8 c8 v11 o3 a+8 v8 o4 d8 f8 d8 v11 o3 a+8 v8 o4 d8 f8 d8 v11 o3 a+8 v8 o4 e8 g8 e8 v11 o3 a+8 v8 o4 e8 g8 e8
+3: v11 o3 a8 v8 o4 c8 e8 c8 v11 o3 a8 v8 o4 c8 e8 c8 v11 o3 a8 v8 o4 c8 f8 c8 v11 o3 a8 v8 o4 c8 f8 c8 v11 o3 a8 v8 o4 d8 f8 d8 v11 o3 a8 v8 o4 d8 f8 d8 v11 o3 a+8 v8 o4 e8 g8 e8 v11 o3 a+8 v8 o4 e8 g8 e8
+3: v11 c8 v8 e8 g8 e8 v11 c8 v8 e8 g8 e8 v11 o3 a8 v8 o4 c8 f8 c8 v11 o3 a8 v8 o4 c8 f8 c8 v11 o3 a+8 v8 o4 d8 f8 d8 v11 o3 a+8 v8 o4 d8 f8 d8 v11 o3 a+8 v8 o4 e8 g8 e8 v11 o3 a+8 v8 o4 e8 g8 e8
+3: @strings v10 o3 a1 g1 a+1 a1
+3: a1 g1 a+1 a+1
+3: @guitar v11 a8 v8 o4 c8 e8 c8 v11 o3 a8 v8 o4 c8 e8 c8 v11 o3 a8 v8 o4 c8 f8 c8 v11 o3 a8 v8 o4 c8 f8 c8 v11 o3 a8 v8 o4 d8 f8 d8 v11 o3 a8 v8 o4 d8 f8 d8 v11 o3 a+8 v8 o4 e8 g8 e8 v11 o3 a+8 v8 o4 e8 g8 e8
+3: v11 c8 v8 e8 g8 e8 v11 c8 v8 e8 g8 e8 v11 o3 a8 v8 o4 c8 f8 c8 v11 o3 a8 v8 o4 c8 f8 c8 v11 o3 a+8 v8 o4 d8 f8 d8 v11 o3 a+8 v8 o4 d8 f8 d8 v11 o3 a+8 v8 o4 e8 g8 e8 v11 o3 a+8 v8 o4 e8 g8 e8
+3: @mallet v11 o3 a8 v8 o4 d8 f8 d8 v11 o3 a8 v8 o4 d8 f8 d8 v11 o3 g8 v8 o4 c8 e8 c8 v11 o3 g8 v8 o4 c8 e8 c8 v11 o3 a+8 v8 o4 d8 f8 d8 v11 o3 a+8 v8 o4 d8 f8 d8 v11 o3 a8 v8 o4 c8 e8 c8 v11 o3 a8 v8 o4 c8 e8 c8
+3: v11 o3 a8 v8 o4 d8 f8 d8 v11 o3 a8 v8 o4 d8 f8 d8 v11 o3 g8 v8 o4 c8 e8 c8 v11 o3 g8 v8 o4 c8 e8 c8 v11 o3 a+8 v8 o4 d8 f8 d8 v11 o3 a+8 v8 o4 d8 f8 d8 v11 o3 a+8 v8 o4 e8 g8 e8 v11 o3 a+8 v8 o4 e8 g8 e8
+3: @piano v10 o3 a2 a2 a2 a2 a2 a2 a+2 a+2
+3: o4 c2 c2 o3 a2 a2 a+2 a+2 a+2 a+2
+4: @strings v6 o4 c1 c1 d1 e1
+4: e1 c1 d1 e1
+4: c1 c1 d1 e1
+4: e1 c1 d1 e1
+4: v10 d1 c1 d1 c1
+4: d1 c1 d1 e1
+4: @choir v6 c1 c1 d1 e1
+4: e1 c1 d1 e1
+4: @strings d1 c1 d1 c1
+4: d1 c1 d1 e1
+4: @piano v10 c2 c2 c2 c2 d2 d2 e2 e2
+4: e2 e2 c2 c2 d2 d2 e2 e2
+5: @strings v6 o4 e1 f1 f1 g1
+5: g1 f1 f1 g1
+5: e1 f1 f1 g1
+5: g1 f1 f1 g1
+5: v10 f1 e1 f1 e1
+5: f1 e1 f1 g1
+5: @choir v6 e1 f1 f1 g1
+5: g1 f1 f1 g1
+5: @strings f1 e1 f1 e1
+5: f1 e1 f1 g1
+5: @piano v10 e2 e2 f2 f2 f2 f2 g2 g2
+5: g2 g2 f2 f2 f2 f2 g2 g2
+6: @bass v13 o2 f1 o3 d1 o2 a+1 o3 c1
+6: o2 a1 o3 d1 o2 g1 o3 c1
+6: o2 f1 o3 d1 o2 a+1 o3 c1
+6: o2 a1 o3 d1 o2 g1 o3 c1
+6: o2 a+1 a1 g1 f1
+6: a+1 a1 g1 o3 c1
+6: o2 f2 v10 o3 c2 v13 d2 v10 a2 v13 o2 a+2 v10 o3 f2 v13 c2 v10 g2
+6: v13 o2 a2 v10 o3 e2 v13 d2 v10 a2 v13 o2 g2 v10 o3 d2 v13 c2 v10 g2
+6: v13 o2 a+1 a1 g1 f1
+6: a+1 a1 g1 o3 c1
+6: o2 f1 o3 d1 o2 a+1 o3 c1
+6: o2 a1 o3 d1 o2 g1 o3 c1
+7: r1 r1 r1 r1
+7: r1 r1 r1 r1
+7: r1 r1 r1 r1
+7: r1 r1 r1 r1
+7: r4 @hat v8 o4 c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r8
+7: r4 c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r8
+7: r1 r1 r1 r1
+7: r1 r1 r1 r1
+7: r1 r1 r1 r1
+7: r1 r1 r1 r1
+7: r4 c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r8
+7: r4 c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r8
+end
+
+# duel: 68 bars, 141 s
+song duel loop tempo=116
+1: r1 r1 r1 r1
+1: @horn v13 o4 c8 r8 d+8 f8 g4 a+4 g8 f8 d+8 c2&c8 c8 r8 d+8 g+8 g4 d+4 f8 g8 f8 d2&d8
+1: c8 r8 d+8 f8 g4 o5 c4 o4 a+8 g8 f8 g2&g8 g+4 f4 o5 c4 o4 g+4 g4. f8 d4 o3 b4
+1: @clarinet o4 c8 r8 d+8 f8 g4 a+4 g8 f8 d+8 c2&c8 c8 r8 d+8 g+8 g4 d+4 f8 g8 f8 d2&d8
+1: c8 r8 d+8 f8 g4 o5 c4 o4 a+8 g8 f8 g2&g8 g+4 f4 o5 c4 o4 g+4 g4. f8 d4 o3 b4
+1: @horn o4 g+4. g8 f4 o5 c4 o4 a+4. g+8 f2 g4. f8 d+4 a+4 o5 c2. r4
+1: o4 g+8 g+8 r8 o5 c8 o4 g+4 f4 g8 g8 r8 b8 o5 d2 c4. o4 a+8 g4 d+4 d2 r2
+1: r1 r1 r1 r1
+1: r1 r1 r1 r1
+1: @piano2 g+4. g8 f4 o5 c4 o4 a+4. g+8 f2 g4. f8 d+4 a+4 o5 c2. r4
+1: o4 g+8 g+8 r8 o5 c8 o4 g+4 f4 g8 g8 r8 b8 o5 d2 c4. o4 a+8 g4 d+4 d2 r2
+1: @mallet c8 r8 d+8 f8 g4 a+4 g8 f8 d+8 c2&c8 c8 r8 d+8 g+8 g4 d+4 f8 g8 f8 d2&d8
+1: c8 r8 d+8 f8 g4 o5 c4 o4 a+8 g8 f8 g2&g8 g+4 f4 o5 c4 o4 g+4 g4. f8 d4 o3 b4
+1: @clarinet o4 g+4. g8 f4 o5 c4 o4 a+4. g+8 f2 g4. f8 d+4 a+4 o5 c2. r4
+1: o4 g+8 g+8 r8 o5 c8 o4 g+4 f4 g8 g8 r8 b8 o5 d2 c4. o4 a+8 g4 d+4 d2 r2
+1: @horn d8 r8 f8 g8 a4 o5 c4 o4 a8 g8 f8 d2&d8 d8 r8 f8 a+8 a4 f4 g8 a8 g8 e2&e8
+1: d8 r8 f8 g8 a4 o5 d4 c8 o4 a8 g8 a2&a8 a+4 g4 o5 d4 o4 a+4 a4. g8 e4 c+4
+2: r1 r1 r1 r1
+2: r1 r1 r1 r1
+2: r1 r1 r1 r1
+2: @horn v10 o3 g8 r8 o4 c8 c8 d+4 g4 d+8 c8 c8 o3 g2&g8 g+8 r8 o4 c8 d+8 d+4 c4 d8 d8 d8 o3 a+2&a+8
+2: g8 r8 o4 c8 c8 d+4 g4 g8 d+8 c8 d+2&d+8 f4 c4 g+4 f4 d4. d8 o3 b4 g4
+2: @strings v9 o4 d+1 d1 d1 c1
+2: d+1 f1 d+1 f1
+2: r1 r1 r1 r1
+2: r1 r1 r1 r1
+2: @horn v10 o3 g+4. g8 f4 o4 c4 o3 a+4. g+8 f2 g4. f8 d+4 a+4 o4 c2. r4
+2: o3 g+8 g+8 r8 o4 c8 o3 g+4 f4 g8 g8 r8 b8 o4 d2 c4. o3 a+8 g4 d+4 d2 r2
+2: r4. @piano2 v6 o4 c8 r8 d+8 f8 g4 a+4 g8 f8 d+8 c2&c8 c8 r8 d+8 g+8 g4 d+4 f8 g8 f8 d2&d8
+2: c8 r8 d+8 f8 g4 o5 c4 o4 a+8 g8 f8 g2&g8 g+4 f4 o5 c4 o4 g+4 g4. f8 d8
+2: @choir v9 d+1 d1 d1 c1
+2: d+1 f1 d+1 f1
+2: @clarinet v10 o3 a8 r8 o4 d8 d8 f4 a4 f8 d8 d8 o3 a2&a8 a+8 r8 o4 d8 f8 f4 d4 e8 e8 e8 c2&c8
+2: o3 a8 r8 o4 d8 d8 f4 a4 a8 f8 d8 f2&f8 g4 d4 a+4 g4 e4. e8 c+4 o3 a4
+3: @guitar v10 o3 g8 r2 g8 r4 g8 r2 g8 r4 g8 r2 g8 r4 f8 r2 f8 r4
+3: g8 r2 g8 r4 g8 r2 g8 r4 g8 r2 g8 r4 f8 r2 f8 r4
+3: g8 r2 g8 r4 g8 r2 g8 r4 g+8 r2 g+8 r4 f8 r2 f8 r4
+3: @organ g4 r8 g8 r2 g4 r8 g8 r2 g4 r8 g8 r2 f4 r8 f8 r2
+3: g4 r8 g8 r2 g4 r8 g8 r2 g+4 r8 g+8 r2 f4 r8 f8 r2
+3: @piano g+4. g+4. g+4 g+4. g+4. g+4 a+4. a+4. a+4 o4 c4. c4. c4
+3: c4. c4. c4 o3 b4. b4. b4 a+4. a+4. a+4 b4. b4. b4
+3: @guitar v11 a+8 v8 o4 d+8 g8 d+8 v11 o3 a+8 v8 o4 d+8 g8 d+8 v11 o3 a+8 v8 o4 d+8 g8 d+8 v11 o3 a+8 v8 o4 d+8 g8 d+8 v11 c8 v8 d+8 g8 d+8 v11 c8 v8 d+8 g8 d+8 v11 o3 a+8 v8 o4 d8 f8 d8 v11 o3 a+8 v8 o4 d8 f8 d8
+3: v11 o3 a+8 v8 o4 d+8 g8 d+8 v11 o3 a+8 v8 o4 d+8 g8 d+8 v11 o3 a+8 v8 o4 d+8 g8 d+8 v11 o3 a+8 v8 o4 d+8 g8 d+8 v11 c8 v8 d+8 g+8 d+8 v11 c8 v8 d+8 g+8 d+8 v11 o3 b8 v8 o4 d8 f8 d8 v11 o3 b8 v8 o4 d8 f8 d8
+3: r8 @organ v10 c8 r8 c8 r8 c8 r8 c8 r8 d8 r8 d8 r8 d8 r8 d8 r8 o3 a+8 r8 a+8 r8 a+8 r8 a+8 r8 o4 c8 r8 c8 r8 c8 r8 c8
+3: r8 c8 r8 c8 r8 c8 r8 c8 r8 o3 b8 r8 b8 r8 b8 r8 b8 r8 a+8 r8 a+8 r8 a+8 r8 a+8 r8 b8 r8 b8 r8 b8 r8 b8
+3: @guitar a+8 r2 a+8 r4 a+8 r2 a+8 r4 o4 c8 r2 c8 r4 o3 a+8 r2 a+8 r4
+3: a+8 r2 a+8 r4 a+8 r2 a+8 r4 o4 c8 r2 c8 r4 o3 b8 r2 b8 r4
+3: @strings o4 c1 d1 o3 a+1 o4 c1
+3: c1 o3 b1 a+1 b1
+3: @organ o4 c8 r2 c8 r4 c8 r2 c8 r4 d8 r2 d8 r4 c8 r2 c8 r4
+3: c8 r2 c8 r4 c8 r2 c8 r4 d8 r2 d8 r4 c+8 r2 c+8 r4
+4: @guitar v10 o3 a+8 r2 a+8 r4 a+8 r2 a+8 r4 o4 c8 r2 c8 r4 o3 a+8 r2 a+8 r4
+4: a+8 r2 a+8 r4 a+8 r2 a+8 r4 o4 c8 r2 c8 r4 o3 a+8 r2 a+8 r4
+4: a+8 r2 a+8 r4 a+8 r2 a+8 r4 o4 c8 r2 c8 r4 o3 b8 r2 b8 r4
+4: @organ a+4 r8 a+8 r2 a+4 r8 a+8 r2 o4 c4 r8 c8 r2 o3 a+4 r8 a+8 r2
+4: a+4 r8 a+8 r2 a+4 r8 a+8 r2 o4 c4 r8 c8 r2 o3 b4 r8 b8 r2
+4: @piano o4 c4. c4. c4 d4. d4. d4 d4. d4. d4 d+4. d+4. d+4
+4: d+4. d+4. d+4 d4. d4. d4 d+4. d+4. d+4 d4. d4. d4
+4: @organ v6 d+1 d+1 d+1 d1
+4: d+1 d+1 d+1 d1
+4: r8 v10 d+8 r8 d+8 r8 d+8 r8 d+8 r8 f8 r8 f8 r8 f8 r8 f8 r8 d8 r8 d8 r8 d8 r8 d8 r8 d+8 r8 d+8 r8 d+8 r8 d+8
+4: r8 d+8 r8 d+8 r8 d+8 r8 d+8 r8 d8 r8 d8 r8 d8 r8 d8 r8 d+8 r8 d+8 r8 d+8 r8 d+8 r8 d8 r8 d8 r8 d8 r8 d8
+4: @guitar d+8 r2 d+8 r4 d+8 r2 d+8 r4 d+8 r2 d+8 r4 d8 r2 d8 r4
+4: d+8 r2 d+8 r4 d+8 r2 d+8 r4 d+8 r2 d+8 r4 d8 r2 d8 r4
+4: @strings d+1 f1 d1 d+1
+4: d+1 d1 d+1 d1
+4: @organ f8 r2 f8 r4 f8 r2 f8 r4 f8 r2 f8 r4 e8 r2 e8 r4
+4: f8 r2 f8 r4 f8 r2 f8 r4 f8 r2 f8 r4 e8 r2 e8 r4
+5: @guitar v10 o4 d+8 r2 d+8 r4 d+8 r2 d+8 r4 d+8 r2 d+8 r4 d8 r2 d8 r4
+5: d+8 r2 d+8 r4 d+8 r2 d+8 r4 d+8 r2 d+8 r4 d8 r2 d8 r4
+5: d+8 r2 d+8 r4 d+8 r2 d+8 r4 d+8 r2 d+8 r4 d8 r2 d8 r4
+5: @organ d+4 r8 d+8 r2 d+4 r8 d+8 r2 d+4 r8 d+8 r2 d4 r8 d8 r2
+5: d+4 r8 d+8 r2 d+4 r8 d+8 r2 d+4 r8 d+8 r2 d4 r8 d8 r2
+5: @piano d+4. d+4. d+4 f4. f4. f4 g4. g4. g4 g4. g4. g4
+5: g+4. g+4. g+4 f4. f4. f4 g4. g4. g4 f4. f4. f4
+5: @organ v6 g1 g1 g1 f1
+5: g1 g1 g+1 f1
+5: r8 v10 g+8 r8 g+8 r8 g+8 r8 g+8 r8 g+8 r8 g+8 r8 g+8 r8 g+8 r8 g8 r8 g8 r8 g8 r8 g8 r8 g8 r8 g8 r8 g8 r8 g8
+5: r8 g+8 r8 g+8 r8 g+8 r8 g+8 r8 f8 r8 f8 r8 f8 r8 f8 r8 g8 r8 g8 r8 g8 r8 g8 r8 f8 r8 f8 r8 f8 r8 f8
+5: @guitar g8 r2 g8 r4 g8 r2 g8 r4 g8 r2 g8 r4 f8 r2 f8 r4
+5: g8 r2 g8 r4 g8 r2 g8 r4 g+8 r2 g+8 r4 f8 r2 f8 r4
+5: @strings g+1 g+1 g1 g1
+5: g+1 f1 g1 f1
+5: @organ a8 r2 a8 r4 a8 r2 a8 r4 a8 r2 a8 r4 g8 r2 g8 r4
+5: a8 r2 a8 r4 a8 r2 a8 r4 a+8 r2 a+8 r4 g8 r2 g8 r4
+6: @bass v13 o3 c8 r8 v10 c8 o4 c8 r8 o3 g8 a+8 r8 v13 c8 r8 v10 c8 o4 c8 r8 o3 g8 a+8 r8 v13 o2 g+8 r8 v10 g+8 o3 g+8 r8 d+8 d+8 r8 v13 o2 a+8 r8 v10 a+8 o3 a+8 r8 f8 f8 r8
+6: v13 c8 r8 v10 c8 o4 c8 r8 o3 g8 a+8 r8 v13 c8 r8 v10 c8 o4 c8 r8 o3 g8 a+8 r8 v13 o2 g+8 r8 v10 g+8 o3 g+8 r8 d+8 d+8 r8 v13 o2 a+8 r8 v10 a+8 o3 a+8 r8 f8 f8 r8
+6: v13 c8 r8 v10 c8 o4 c8 r8 o3 g8 a+8 r8 v13 c8 r8 v10 c8 o4 c8 r8 o3 g8 a+8 r8 v13 o2 f8 r8 v10 f8 o3 f8 r8 c8 d+8 r8 v13 o2 g8 r8 v10 g8 o3 g8 r8 d8 f8 r8
+6: v13 c8 r8 v10 c8 o4 c8 r8 o3 g8 a+8 r8 v13 c8 r8 v10 c8 o4 c8 r8 o3 g8 a+8 r8 v13 o2 g+8 r8 v10 g+8 o3 g+8 r8 d+8 d+8 r8 v13 o2 a+8 r8 v10 a+8 o3 a+8 r8 f8 f8 r8
+6: v13 c8 r8 v10 c8 o4 c8 r8 o3 g8 a+8 r8 v13 c8 r8 v10 c8 o4 c8 r8 o3 g8 a+8 r8 v13 o2 f8 r8 v10 f8 o3 f8 r8 c8 d+8 r8 v13 o2 g8 r8 v10 g8 o3 g8 r8 d8 f8 r8
+6: v13 o2 f4. v10 f4. o3 c4 v13 o2 a+4. v10 a+4. o3 f4 v13 o2 d+4. v10 d+4. a+4 v13 g+4. v10 g+4. o3 d+4
+6: v13 o2 f4. v10 f4. o3 c4 v13 o2 g4. v10 g4. o3 d4 v13 c4. v10 c4. g4 v13 o2 g4. v10 g4. o3 d4
+6: v13 c8 r8 v10 c8 o4 c8 r8 o3 g8 a+8 r8 v13 c8 r8 v10 c8 o4 c8 r8 o3 g8 a+8 r8 v13 o2 g+8 r8 v10 g+8 o3 g+8 r8 d+8 d+8 r8 v13 o2 a+8 r8 v10 a+8 o3 a+8 r8 f8 f8 r8
+6: v13 c8 r8 v10 c8 o4 c8 r8 o3 g8 a+8 r8 v13 c8 r8 v10 c8 o4 c8 r8 o3 g8 a+8 r8 v13 o2 f8 r8 v10 f8 o3 f8 r8 c8 d+8 r8 v13 o2 g8 r8 v10 g8 o3 g8 r8 d8 f8 r8
+6: v13 o2 f4. v10 f4. o3 c4 v13 o2 a+4. v10 a+4. o3 f4 v13 o2 d+4. v10 d+4. a+4 v13 g+4. v10 g+4. o3 d+4
+6: v13 o2 f4. v10 f4. o3 c4 v13 o2 g4. v10 g4. o3 d4 v13 c4. v10 c4. g4 v13 o2 g4. v10 g4. o3 d4
+6: v13 c8 r8 v10 c8 o4 c8 r8 o3 g8 a+8 r8 v13 c8 r8 v10 c8 o4 c8 r8 o3 g8 a+8 r8 v13 o2 g+8 r8 v10 g+8 o3 g+8 r8 d+8 d+8 r8 v13 o2 a+8 r8 v10 a+8 o3 a+8 r8 f8 f8 r8
+6: v13 c8 r8 v10 c8 o4 c8 r8 o3 g8 a+8 r8 v13 c8 r8 v10 c8 o4 c8 r8 o3 g8 a+8 r8 v13 o2 f8 r8 v10 f8 o3 f8 r8 c8 d+8 r8 v13 o2 g8 r8 v10 g8 o3 g8 r8 d8 f8 r8
+6: v13 o2 f2 v10 o3 c2 v13 o2 a+2 v10 o3 f2 v13 o2 d+2 v10 a+2 v13 g+2 v10 o3 d+2
+6: v13 o2 f2 v10 o3 c2 v13 o2 g2 v10 o3 d2 v13 c2 v10 g2 v13 o2 g2 v10 o3 d2
+6: v13 d8 r8 v10 d8 o4 d8 r8 o3 a8 o4 c8 r8 v13 o3 d8 r8 v10 d8 o4 d8 r8 o3 a8 o4 c8 r8 v13 o2 a+8 r8 v10 a+8 o3 a+8 r8 f8 f8 r8 v13 c8 r8 v10 c8 o4 c8 r8 o3 g8 g8 r8
+6: v13 d8 r8 v10 d8 o4 d8 r8 o3 a8 o4 c8 r8 v13 o3 d8 r8 v10 d8 o4 d8 r8 o3 a8 o4 c8 r8 v13 o2 g8 r8 v10 g8 o3 g8 r8 d8 f8 r8 v13 o2 a8 r8 v10 a8 o3 a8 r8 e8 g8 r8
+7: @kick v12 o4 c8 r8 @snare c8 @kick c8 r8 c8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 r8 c8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 r8 c8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 r8 @tom v9 c8 v11 c8 @snare v7 c8
+7: @kick v12 c8 r8 @snare c8 @kick c8 r8 c8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 r8 c8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 r8 c8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 r8 c8 @snare c8 r8
+7: @kick c8 r8 @snare c8 @kick c8 r8 c8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 r8 c8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 r8 c8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 r8 @tom v9 c8 v11 c8 @snare v7 c8
+7: @kick v12 c8 r8 @snare c8 @kick c8 r8 c8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 r8 c8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 r8 c8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 r8 c8 @snare c8 r8
+7: @kick c8 r8 @snare c8 @kick c8 r8 c8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 r8 c8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 r8 c8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 r8 @tom v9 c8 v11 c8 @snare v7 c8
+7: @kick v12 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 r8
+7: @kick c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 c8 @tom v9 c8 v11 c8 @snare v7 c8
+7: @kick v12 c8 r2 c8 r4 c8 r2 c8 r4 c8 r2 c8 r4 c8 r2 c8 r4
+7: c8 r2 c8 r4 c8 r2 c8 r4 c8 r2 c8 r4 c8 r2 c8 r4
+7: c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 r8
+7: @kick c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 c8 @tom v9 c8 v11 c8 @snare v7 c8
+7: @kick v12 c8 r8 @rim c8 @kick c8 r8 c8 @rim c8 r8 @kick c8 r8 @rim c8 @kick c8 r8 c8 @rim c8 r8 @kick c8 r8 @rim c8 @kick c8 r8 c8 @rim c8 r8 @kick c8 r8 @rim c8 @kick c8 r8 c8 @rim c8 r8
+7: @kick c8 r8 @rim c8 @kick c8 r8 c8 @rim c8 r8 @kick c8 r8 @rim c8 @kick c8 r8 c8 @rim c8 r8 @kick c8 r8 @rim c8 @kick c8 r8 c8 @rim c8 r8 @kick c8 r8 @rim c8 @kick c8 r8 @tom v9 c8 v11 c8 @rim v7 c8
+7: @kick v12 c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 r8
+7: @kick c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 c8 @tom v9 c8 v11 c8 @snare v7 c8
+7: @kick v12 c8 r8 @snare c8 @kick c8 r8 c8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 r8 c8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 r8 c8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 r8 c8 @snare c8 r8
+7: @kick c8 r8 @snare c8 @kick c8 r8 c8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 r8 c8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 r8 c8 @snare c8 r8 @kick c8 r8 @snare c8 @kick c8 r8 @tom v9 c8 v11 c8 @snare v7 c8
+8: @hat v12 o4 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8
+8: v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8
+8: v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8
+8: v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8
+8: v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8
+8: v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8
+8: v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8
+8: v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8
+8: v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8
+8: v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8
+8: v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8
+8: v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8
+8: v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8
+8: v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8
+8: v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8 v12 c8 v8 c8 c8 c8
+8: v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8
+8: v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8 v12 c8 v8 c8 c8 r8
+end
+
+# rush: 76 bars, 150 s
+song rush loop tempo=122
+1: r1 r1 r1 r1
+1: @piano2 v13 o4 d8 f8 a4 g8 f8 g4 a4. f8 d2 d8 g8 b4 a8 g8 a4 b4. g8 d2
+1: a+4 a8 g8 f2 g4 a8 a+8 o5 c2 o4 a4 f4 d4 f4 e2. r4
+1: @flute d8 f8 a4 g8 f8 g4 a4. f8 d2 d8 g8 b4 a8 g8 a4 b4. g8 d2
+1: a+4 a8 g8 f2 g4 a8 a+8 o5 c2 o4 a4 f4 d4 f4 e2. r4
+1: @horn o5 d4. c8 o4 a+4 f4 e8 g8 o5 c2. c4. o4 a8 g4 e4 f4 a2.
+1: o5 d8 c8 o4 a+4 f2 g8 a8 a+4 o5 c2 o4 a4. g8 f4 e4 d1
+1: r1 r1 r1 r1
+1: r1 r1 r1 r1
+1: @clarinet o5 d4. c8 o4 a+4 f4 e8 g8 o5 c2. c4. o4 a8 g4 e4 f4 a2.
+1: o5 d8 c8 o4 a+4 f2 g8 a8 a+4 o5 c2 o4 a4. g8 f4 e4 d1
+1: @mallet d8 f8 a4 g8 f8 g4 a4. f8 d2 d8 g8 b4 a8 g8 a4 b4. g8 d2
+1: a+4 a8 g8 f2 g4 a8 a+8 o5 c2 o4 a4 f4 d4 f4 e2. r4
+1: @flute o5 d4. c8 o4 a+4 f4 e8 g8 o5 c2. c4. o4 a8 g4 e4 f4 a2.
+1: o5 d8 c8 o4 a+4 f2 g8 a8 a+4 o5 c2 o4 a4. g8 f4 e4 d1
+1: @horn d8 f8 a4 g8 f8 g4 a4. f8 d2 d8 g8 b4 a8 g8 a4 b4. g8 d2
+1: a+4 a8 g8 f2 g4 a8 a+8 o5 c2 o4 a4 f4 d4 f4 e2. r4
+1: r1 r1 r1 r1
+1: r1 r1 r1 r1
+2: r1 r1 r1 r1
+2: r1 r1 r1 r1
+2: r1 r1 r1 r1
+2: r4. @mallet v6 o4 d8 f8 a4 g8 f8 g4 a4. f8 d2 d8 g8 b4 a8 g8 a4 b4. g8 d2
+2: a+4 a8 g8 f2 g4 a8 a+8 o5 c2 o4 a4 f4 d4 f4 e2&e8
+2: @strings v9 d1 e1 g1 f1
+2: d1 e1 f1 f1
+2: r1 r1 r1 r1
+2: r1 r1 r1 r1
+2: @choir d1 e1 g1 f1
+2: d1 e1 f1 f1
+2: @mallet v10 o3 a8 o4 d8 f4 d8 d8 d4 f4. d8 o3 a2 b8 o4 e8 g4 e8 e8 e4 g4. e8 o3 b2
+2: o4 f4 f8 d8 d2 e4 e8 g8 a2 f4 d4 o3 a4 o4 d4 c+2. r4
+2: @piano2 d4. c8 o3 a+4 f4 e8 g8 o4 c2. c4. o3 a8 g4 e4 f4 a2.
+2: o4 d8 c8 o3 a+4 f2 g8 a8 a+4 o4 c2 o3 a4. g8 f4 e4 d1
+2: @clarinet a8 o4 d8 f4 d8 d8 d4 f4. d8 o3 a2 b8 o4 e8 g4 e8 e8 e4 g4. e8 o3 b2
+2: o4 f4 f8 d8 d2 e4 e8 g8 a2 f4 d4 o3 a4 o4 d4 c+2. r4
+2: r1 r1 r1 r1
+2: r1 r1 r1 r1
+3: @strings v10 o3 a1 a1 g1 g1
+3: r8 @guitar f8 r8 f8 r8 f8 r8 f8 r8 f8 r8 f8 r8 f8 r8 f8 r8 g8 r8 g8 r8 g8 r8 g8 r8 g8 r8 g8 r8 g8 r8 g8
+3: r8 f8 r8 f8 r8 f8 r8 f8 r8 e8 r8 e8 r8 e8 r8 e8 r8 f8 r8 f8 r8 f8 r8 f8 r8 e8 r8 e8 r8 e8 r8 e8
+3: r8 f8 r8 f8 r8 f8 r8 f8 r8 f8 r8 f8 r8 f8 r8 f8 r8 g8 r8 g8 r8 g8 r8 g8 r8 g8 r8 g8 r8 g8 r8 g8
+3: r8 f8 r8 f8 r8 f8 r8 f8 r8 e8 r8 e8 r8 e8 r8 e8 r8 f8 r8 f8 r8 f8 r8 f8 r8 e8 r8 e8 r8 e8 r8 e8
+3: @piano f4. f4. f4 e4. e4. e4 e4. e4. e4 f4. f4. f4
+3: f4. f4. f4 e4. e4. e4 f4. f4. f4 f4. f4. f4
+3: @mallet v11 f8 v8 a8 o4 c8 o3 a8 v11 f8 v8 a8 o4 c8 o3 a8 v11 f8 v8 a8 o4 c8 o3 a8 v11 f8 v8 a8 o4 c8 o3 a8 v11 g8 v8 b8 o4 d8 o3 b8 v11 g8 v8 b8 o4 d8 o3 b8 v11 g8 v8 b8 o4 d8 o3 b8 v11 g8 v8 b8 o4 d8 o3 b8
+3: v11 f8 v8 a8 o4 d8 o3 a8 v11 f8 v8 a8 o4 d8 o3 a8 v11 e8 v8 g8 o4 c8 o3 g8 v11 e8 v8 g8 o4 c8 o3 g8 v11 f8 v8 a8 o4 c8 o3 a8 v11 f8 v8 a8 o4 c8 o3 a8 v11 e8 v8 g8 o4 c+8 o3 g8 v11 e8 v8 g8 o4 c+8 o3 g8
+3: @strings v10 f1 e1 e1 f1
+3: f1 e1 f1 f1
+3: @organ f8 r2 f8 r4 f8 r2 f8 r4 g8 r2 g8 r4 g8 r2 g8 r4
+3: f8 r2 f8 r4 e8 r2 e8 r4 f8 r2 f8 r4 e8 r2 e8 r4
+3: r8 @guitar f8 r8 f8 r8 f8 r8 f8 r8 e8 r8 e8 r8 e8 r8 e8 r8 e8 r8 e8 r8 e8 r8 e8 r8 f8 r8 f8 r8 f8 r8 f8
+3: r8 f8 r8 f8 r8 f8 r8 f8 r8 e8 r8 e8 r8 e8 r8 e8 r8 f8 r8 f8 r8 f8 r8 f8 r8 f8 r8 f8 r8 f8 r8 f8
+3: @piano f8 r2 f8 r4 f8 r2 f8 r4 g8 r2 g8 r4 g8 r2 g8 r4
+3: f8 r2 f8 r4 e8 r2 e8 r4 f8 r2 f8 r4 e8 r2 e8 r4
+3: v11 f8 v8 a8 o4 d8 o3 a8 v11 f8 v8 a8 o4 d8 o3 a8 v11 e8 v8 g8 o4 c8 o3 g8 v11 e8 v8 g8 o4 c8 o3 g8 v11 e8 v8 g8 o4 c8 o3 g8 v11 e8 v8 g8 o4 c8 o3 g8 v11 f8 v8 a8 o4 c8 o3 a8 v11 f8 v8 a8 o4 c8 o3 a8
+3: v11 f8 v8 a8 o4 d8 o3 a8 v11 f8 v8 a8 o4 d8 o3 a8 v11 e8 v8 g8 o4 c8 o3 g8 v11 e8 v8 g8 o4 c8 o3 g8 v11 f8 v8 a8 o4 c8 o3 a8 v11 f8 v8 a8 o4 c8 o3 a8 v11 f8 v8 a8 o4 c8 o3 a8 v11 f8 v8 a8 o4 c8 o3 a8
+4: @strings v10 o4 c1 c1 o3 b1 b1
+4: r8 @guitar a8 r8 a8 r8 a8 r8 a8 r8 a8 r8 a8 r8 a8 r8 a8 r8 b8 r8 b8 r8 b8 r8 b8 r8 b8 r8 b8 r8 b8 r8 b8
+4: r8 a8 r8 a8 r8 a8 r8 a8 r8 g8 r8 g8 r8 g8 r8 g8 r8 a8 r8 a8 r8 a8 r8 a8 r8 g8 r8 g8 r8 g8 r8 g8
+4: r8 a8 r8 a8 r8 a8 r8 a8 r8 a8 r8 a8 r8 a8 r8 a8 r8 b8 r8 b8 r8 b8 r8 b8 r8 b8 r8 b8 r8 b8 r8 b8
+4: r8 a8 r8 a8 r8 a8 r8 a8 r8 g8 r8 g8 r8 g8 r8 g8 r8 a8 r8 a8 r8 a8 r8 a8 r8 g8 r8 g8 r8 g8 r8 g8
+4: @piano a4. a4. a4 g4. g4. g4 g4. g4. g4 a4. a4. a4
+4: a4. a4. a4 g4. g4. g4 a4. a4. a4 a4. a4. a4
+4: @strings v6 a1 a1 b1 b1
+4: a1 g1 a1 g1
+4: v10 a1 g1 g1 a1
+4: a1 g1 a1 a1
+4: @organ a8 r2 a8 r4 a8 r2 a8 r4 b8 r2 b8 r4 b8 r2 b8 r4
+4: a8 r2 a8 r4 g8 r2 g8 r4 a8 r2 a8 r4 g8 r2 g8 r4
+4: r8 @guitar a8 r8 a8 r8 a8 r8 a8 r8 g8 r8 g8 r8 g8 r8 g8 r8 g8 r8 g8 r8 g8 r8 g8 r8 a8 r8 a8 r8 a8 r8 a8
+4: r8 a8 r8 a8 r8 a8 r8 a8 r8 g8 r8 g8 r8 g8 r8 g8 r8 a8 r8 a8 r8 a8 r8 a8 r8 a8 r8 a8 r8 a8 r8 a8
+4: @piano a8 r2 a8 r4 a8 r2 a8 r4 b8 r2 b8 r4 b8 r2 b8 r4
+4: a8 r2 a8 r4 g8 r2 g8 r4 a8 r2 a8 r4 g8 r2 g8 r4
+4: @choir v6 a1 g1 g1 a1
+4: a1 g1 a1 a1
+5: @strings v10 o4 f1 f1 d1 d1
+5: r8 @guitar c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 d8 r8 d8 r8 d8 r8 d8 r8 d8 r8 d8 r8 d8 r8 d8
+5: r8 d8 r8 d8 r8 d8 r8 d8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c+8 r8 c+8 r8 c+8 r8 c+8
+5: r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 d8 r8 d8 r8 d8 r8 d8 r8 d8 r8 d8 r8 d8 r8 d8
+5: r8 d8 r8 d8 r8 d8 r8 d8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c+8 r8 c+8 r8 c+8 r8 c+8
+5: @piano d4. d4. d4 c4. c4. c4 c4. c4. c4 c4. c4. c4
+5: d4. d4. d4 c4. c4. c4 c4. c4. c4 c4. c4. c4
+5: @strings v6 c1 c1 d1 d1
+5: d1 c1 c1 c+1
+5: v10 d1 c1 c1 c1
+5: d1 c1 c1 c1
+5: @organ c8 r2 c8 r4 c8 r2 c8 r4 d8 r2 d8 r4 d8 r2 d8 r4
+5: d8 r2 d8 r4 c8 r2 c8 r4 c8 r2 c8 r4 c+8 r2 c+8 r4
+5: r8 @guitar d8 r8 d8 r8 d8 r8 d8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8
+5: r8 d8 r8 d8 r8 d8 r8 d8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8
+5: @piano c8 r2 c8 r4 c8 r2 c8 r4 d8 r2 d8 r4 d8 r2 d8 r4
+5: d8 r2 d8 r4 c8 r2 c8 r4 c8 r2 c8 r4 c+8 r2 c+8 r4
+5: @choir v6 d1 c1 c1 c1
+5: d1 c1 c1 c1
+6: @bass v13 o3 d4 v10 o4 d8 o3 d4 r8 a8 o4 c8 v13 o3 d4 v10 o4 d8 o3 d4 r8 a8 o4 c8 v13 o2 g4 v10 o3 g8 o2 g4 r8 o3 d8 d8 v13 o2 g4 v10 o3 g8 o2 g4 r8 o3 d8 d8
+6: v13 d4 v10 o4 d8 o3 d4 r8 a8 o4 c8 v13 o3 d4 v10 o4 d8 o3 d4 r8 a8 o4 c8 v13 o2 g4 v10 o3 g8 o2 g4 r8 o3 d8 d8 v13 o2 g4 v10 o3 g8 o2 g4 r8 o3 d8 d8
+6: v13 o2 a+4 v10 o3 a+8 o2 a+4 r8 o3 f8 f8 v13 c4 v10 o4 c8 o3 c4 r8 g8 g8 v13 d4 v10 o4 d8 o3 d4 r8 a8 o4 c8 v13 o2 a4 v10 o3 a8 o2 a4 r8 o3 e8 g8
+6: v13 d4 v10 o4 d8 o3 d4 r8 a8 o4 c8 v13 o3 d4 v10 o4 d8 o3 d4 r8 a8 o4 c8 v13 o2 g4 v10 o3 g8 o2 g4 r8 o3 d8 d8 v13 o2 g4 v10 o3 g8 o2 g4 r8 o3 d8 d8
+6: v13 o2 a+4 v10 o3 a+8 o2 a+4 r8 o3 f8 f8 v13 c4 v10 o4 c8 o3 c4 r8 g8 g8 v13 d4 v10 o4 d8 o3 d4 r8 a8 o4 c8 v13 o2 a4 v10 o3 a8 o2 a4 r8 o3 e8 g8
+6: v13 o2 a+4. v10 a+4. o3 f4 v13 c4. v10 c4. g4 v13 o2 a4. v10 a4. o3 e4 v13 d4. v10 d4. a4
+6: v13 o2 a+4. v10 a+4. o3 f4 v13 c4. v10 c4. g4 v13 d4. v10 d4. a4 v13 d4. v10 d4. a4
+6: v13 d1 d1 o2 g1 g1
+6: a+1 o3 c1 d1 o2 a1
+6: a+4. v10 a+4. o3 f4 v13 c4. v10 c4. g4 v13 o2 a4. v10 a4. o3 e4 v13 d4. v10 d4. a4
+6: v13 o2 a+4. v10 a+4. o3 f4 v13 c4. v10 c4. g4 v13 d4. v10 d4. a4 v13 d4. v10 d4. a4
+6: v13 d4 v10 o4 d8 o3 d4 r8 a8 o4 c8 v13 o3 d4 v10 o4 d8 o3 d4 r8 a8 o4 c8 v13 o2 g4 v10 o3 g8 o2 g4 r8 o3 d8 d8 v13 o2 g4 v10 o3 g8 o2 g4 r8 o3 d8 d8
+6: v13 o2 a+4 v10 o3 a+8 o2 a+4 r8 o3 f8 f8 v13 c4 v10 o4 c8 o3 c4 r8 g8 g8 v13 d4 v10 o4 d8 o3 d4 r8 a8 o4 c8 v13 o2 a4 v10 o3 a8 o2 a4 r8 o3 e8 g8
+6: v13 o2 a+4 v10 o3 a+8 o2 a+4 r8 o3 f8 f8 v13 c4 v10 o4 c8 o3 c4 r8 g8 g8 v13 o2 a4 v10 o3 a8 o2 a4 r8 o3 e8 g8 v13 d4 v10 o4 d8 o3 d4 r8 a8 o4 c8
+6: v13 o2 a+4 v10 o3 a+8 o2 a+4 r8 o3 f8 f8 v13 c4 v10 o4 c8 o3 c4 r8 g8 g8 v13 d4 v10 o4 d8 o3 d4 r8 a8 o4 c8 v13 o3 d4 v10 o4 d8 o3 d4 r8 a8 o4 c8
+6: v13 o3 d4 v10 o4 d8 o3 d4 r8 a8 o4 c8 v13 o3 d4 v10 o4 d8 o3 d4 r8 a8 o4 c8 v13 o2 g4 v10 o3 g8 o2 g4 r8 o3 d8 d8 v13 o2 g4 v10 o3 g8 o2 g4 r8 o3 d8 d8
+6: v13 o2 a+4 v10 o3 a+8 o2 a+4 r8 o3 f8 f8 v13 c4 v10 o4 c8 o3 c4 r8 g8 g8 v13 d4 v10 o4 d8 o3 d4 r8 a8 o4 c8 v13 o2 a4 v10 o3 a8 o2 a4 r8 o3 e8 g8
+6: v13 o2 a+2 v10 o3 f2 v13 c2 v10 g2 v13 o2 a2 v10 o3 e2 v13 d2 v10 a2
+6: v13 o2 a+2 v10 o3 f2 v13 c2 v10 g2 v13 d2 v10 a2 v13 d2 v10 a2
+7: @kick v12 o4 c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r4.
+7: c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8
+7: @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 @tom v9 c8 v11 c8 @snare v7 c8
+7: @kick v12 c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8
+7: @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 @tom v9 c8 v11 c8 @snare v7 c8
+7: @kick v12 c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8
+7: @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 @tom v9 c8 v11 c8 @snare v7 c8
+7: r1 r1 r1 r1
+7: r1 r1 r1 r1
+7: @kick v12 c8 r2 c8 r4 c8 r2 c8 r4 c8 r2 c8 r4 c8 r2 c8 r4
+7: c8 r2 c8 r4 c8 r2 c8 r4 c8 r2 c8 r4 c8 r2 c8 r4
+7: c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8
+7: @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 @tom v9 c8 v11 c8 @snare v7 c8
+7: @kick v12 c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8
+7: @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 @tom v9 c8 v11 c8 @snare v7 c8
+7: @kick v12 c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8
+7: @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 r8 @snare c8 r8 @kick c8 @tom v9 c8 v11 c8 @snare v7 c8
+7: @kick v12 c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r4.
+7: c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r4.
+8: r1 r1 r1 r1
+8: r8 @shaker v8 o4 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8
+8: r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8
+8: r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8
+8: r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8
+8: r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8
+8: r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8
+8: r4 @hat c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r8
+8: r4 c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r4. c8 r8
+8: v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8
+8: v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8 v12 c8 r8 v8 c8 r8
+8: r8 @shaker c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8
+8: r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8
+8: r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8
+8: r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8
+8: r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8
+8: r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8 r8 c8
+8: r1 r1 r1 r1
+8: r1 r1 r1 r1
+end
