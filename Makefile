@@ -58,6 +58,6 @@ wav:
 test:
 	tests/run.sh
 archive:
-	cd .. && rm -f HULLABAHUE-project-$(DATE).zip && zip -qr HULLABAHUE-project-$(DATE).zip HULLABAHUE.git -x 'HULLABAHUE.git/obj/*' 'HULLABAHUE.git/*/__pycache__/*'
+	cd .. && rm -f HULLABAHUE-project-$(DATE).zip && zip -qr HULLABAHUE-project-$(DATE).zip HULLABAHUE.git -x 'HULLABAHUE.git/obj/*' 'HULLABAHUE.git/*/__pycache__/*' 'HULLABAHUE.git/bin/*'
 clean:
 	rm -rf obj bin/*.v32
