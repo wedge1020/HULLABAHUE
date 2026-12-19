@@ -72,6 +72,7 @@ T = [
 ("BURSTED",  (BODY,130), "Gems burst", "Gemas estalladas", "Gemmes éclatées"),
 ("GLASSDUE", (BODY,120), "glass!", "¡cristal!", "du verre !"),
 ("USED",     (BODY,120), " pairs", " parejas", " paires"),
+("ENDLESSBEST",  (BODY,134), "ENDLESS best", "Récord de SIN FIN", "Record de SANS FIN"),
 ("BESTSOFAR",(BODY,200), "Best so far: ", "Tu mejor marca: ", "Ton record : "),
 ("PERFECT",  (BODY,380), "Every gem is gone, and at the first try!", "¡Sin una sola gema, y a la primera!", "Plus une seule gemme, et du premier coup !"),
 ("CLEAN",    (BODY,380), "Every gem is gone.", "No queda ni una gema.", "Il ne reste plus une gemme."),

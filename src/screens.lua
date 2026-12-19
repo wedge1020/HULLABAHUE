@@ -1010,7 +1010,13 @@ function titlescreen()
             ctext(2, 320, y, s)
             if i == m_cur then tint(C_GOLD); put(I_ARROW, 320 - width(2, s) / 2 - 24 + pulse / 60, y + 5) end
         end
-        if hiscore > 0 then tint(C_GOLD); rnum(0, 612, 326, hiscore) end
+        if hiscore > 0 then                            -- the best score of ENDLESS, with its name
+            box(470, 290, 150, 46)
+            tint(C_CREAM)
+            ctext(0, 545, 294, L[S_ENDLESSBEST])
+            tint(C_GOLD)
+            num(0, 545 - nwidth(0, hiscore) / 2, 312, hiscore)
+        end
         plain()
         frame()
         if p.a == 1 or p.st == 1 then
