@@ -1,5 +1,7 @@
 # HULLABAHUE
 
+![The title screen: HULLABAHUE in rainbow letters above the menu](screenshots/title.png)
+
 A  falling-pair color  game for  the [Vircon32](https://www.vircon32.com)
 fantasy console, written in Lua with  v32lua, music by V32SYNTH. Pairs of
 cut gems fall into a tank. Three of a color burst, the burst splashes its
@@ -7,6 +9,19 @@ color over the gems beside it, and with luck they burst too.
 
 Version 20261219-dev. English, Spanish and  French: the first start asks,
 and OPTIONS changes it.
+
+## Screenshots
+
+| | |
+|---|---|
+| ![A pair of yellow gems falls; outlines show where it will land](screenshots/level.png) | ![The words CHAIN 2 over a star's beams](screenshots/chain.png) |
+| A level: the outlines show where the pair will land | A chain: the new colors burst as well |
+| ![A star clears a row and a column with beams of light](screenshots/star.png) | ![A puzzle board with the last pair falling](screenshots/puzzle.png) |
+| A star clears its row and its column | A puzzle: a few pairs to empty the tank |
+| ![Two tanks side by side, one filled with glass](screenshots/duel.png) | ![Lesson 10 of the tutorial, about ink](screenshots/tutorial.png) |
+| A duel: bursts send glass to the other tank | The tutorial: ten lessons, one task each |
+
+![The first page of HOW TO PLAY: the color wheel and what mixes into what](screenshots/colors.png)
 
 ## The rules
 
