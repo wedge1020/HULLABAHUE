@@ -1,7 +1,7 @@
-# HULLABAHUE -- needs v32lua 20261219-dev or newer, png2vircon, packrom and an
-# assembler on the PATH; v32opt 20261214-dev or newer for the optimized cartridge.
+# HULLABAHUE -- needs v32lua 20261219-dev or newer, v32as, png2vircon and
+# packrom on the PATH; v32opt 20261214-dev or newer for the optimized cartridge.
 #
-#   make            bin/hullabahue.v32 (through v32opt; the optimizer takes a minute or two)
+#   make            bin/HULLABAHUE.v32 (through v32opt; the optimizer takes a minute or two)
 #   make plain      bin/hullabahue-plain.v32, without v32opt (quick, for trying changes)
 #   make art        draw the textures again (Python 3 with Pillow and numpy)
 #   make text       the texts in three languages, checked for size (after make art)
@@ -14,7 +14,7 @@
 V32LUA     ?= v32lua
 V32OPT     ?= v32opt
 V32TONE    ?= v32tone
-ASSEMBLER  ?= assemble
+ASSEMBLER  ?= v32as
 PACKROM    ?= packrom
 PNG2VIRCON ?= png2vircon
 OPTFLAGS   ?= -L lua -O3 -fint-assume-no-tag-wrap
@@ -25,7 +25,7 @@ VTEX = $(TEX:%=obj/%.vtex)
 SRC  = $(wildcard src/*.lua) src/hullabahue.tone
 
 .PHONY: all plain boards art text music wav test archive clean
-all: bin/hullabahue.v32
+all: bin/HULLABAHUE.v32
 plain: bin/hullabahue-plain.v32
 
 # one compile writes the assembly, both XML files and the synth's wave sounds
@@ -39,7 +39,7 @@ obj/%.vbin: obj/%.asm
 obj/%.vtex: art/%.png
 	@mkdir -p obj
 	$(PNG2VIRCON) $< -o $@
-bin/hullabahue.v32: obj/hullabahueOpt.vbin $(VTEX)
+bin/HULLABAHUE.v32: obj/hullabahueOpt.vbin $(VTEX)
 	$(PACKROM) obj/hullabahueOpt.xml -o $@
 bin/hullabahue-plain.v32: obj/hullabahue.vbin $(VTEX)
 	$(PACKROM) obj/hullabahue.xml -o $@
@@ -58,6 +58,6 @@ wav:
 test:
 	tests/run.sh
 archive:
-	cd .. && rm -f hullabahue-project-$(DATE).zip && zip -qr hullabahue-project-$(DATE).zip hullabahue -x 'hullabahue/obj/*' 'hullabahue/*/__pycache__/*'
+	cd .. && rm -f HULLABAHUE-project-$(DATE).zip && zip -qr HULLABAHUE-project-$(DATE).zip HULLABAHUE.git -x 'HULLABAHUE.git/obj/*' 'HULLABAHUE.git/*/__pycache__/*'
 clean:
 	rm -rf obj bin/*.v32

@@ -225,10 +225,26 @@ function sign(y)                                       -- 440 x 150
     put(2, 100, y)
     ioports.gpu.texture = T_S
 end
-function panel(title)
+-- a button that closed one screen must not count in the next: 2 is "held since before"
+function eat()
+    for i = 1, 2 do
+        local p = PX[i]
+        p.a = 2; p.b = 2; p.x = 2; p.st = 2
+    end
+end
+function panel(title, tall)                            -- tall: room for a medal, a sentence and the buttons
     fill(0, 0, 640, 360, 0x90180418)
-    sign(104)
-    showword(320, 138, 70, title, tick)
+    if tall then
+        ioports.gpu.texture = T_B
+        ioports.gpu.region = 2
+        ioports.gpu.x = 100; ioports.gpu.y = 92; ioports.gpu.scaleX = 1.0; ioports.gpu.scaleY = 1.2
+        ioports.gpu.draw("zoom")
+        ioports.gpu.texture = T_S
+        showword(320, 124, 70, title, tick)
+    else
+        sign(104)
+        showword(320, 138, 70, title, tick)
+    end
 end
 
 -- a short list to pick from; returns 1.. or 0 for B
@@ -427,8 +443,9 @@ function stage(s)
             nextpair(T1)
         end
         if tries == 0 and xboard == 1 then
-            if not intro(s) then return 0 end
-            PX[1].a = 2
+            local go = intro(s)
+            eat()
+            if not go then return 0 end
         end
         local over, won, t = false, false, 0
         while true do
@@ -470,25 +487,28 @@ function stage(s)
                     else synth.play(snd.over); if d_first == 0 then d_fails = d_fails + 1 end end
                     panelcur = 1
                 end
-                panel(L[won and S_H_CLEARED or (T1.ph == F_LOST) and S_H_FULL or S_H_LEFT])
+                panel(L[won and S_H_CLEARED or (T1.ph == F_LOST) and S_H_FULL or S_H_LEFT], won)
                 if won then
                     local z = (t < 75) and 100 + (75 - t) * 8 or 100
-                    putz(I_BMED0 + f, 320 - z / 4, 160 - (z - 100) / 4, z)
-                    if t == 75 then chime(4 + f * 2, true); ring(320, 190, 2); for q = 1, 6 do explode(320, 190, rand(6) + 1, 5) end end
+                    local name = L[(f == 3) and S_GOLDMEDAL or (f == 2) and S_SILVERMEDAL or S_BRONZEMEDAL]
+                    local mx = 320                     -- a puzzle has no count of pairs: medal and name in the middle
+                    if exp then mx = 320 - (width(0, name) + 12) / 2 end
+                    putz(I_BMED0 + f, mx - z / 4, 148 - (z - 100) / 4, z)
+                    if t == 75 then chime(4 + f * 2, true); ring(mx, 178, 2); for q = 1, 6 do explode(mx, 178, rand(6) + 1, 5) end end
                     if t % 12 == 0 and t < 260 then local q = rand(6) + 1; local u, v = 60 + rand(520), 30 + rand(60); ring(u, v, q); explode(u, v, q, 7) end
                     drawfx()
                     tint(C_GOLD)
-                    rtext(0, 278, 180, L[(f == 3) and S_GOLDMEDAL or (f == 2) and S_SILVERMEDAL or S_BRONZEMEDAL])
+                    if exp then text(0, mx + 32, 176, name) else rtext(0, 278, 176, name) end
                     tint(C_CREAM)
-                    if exp then ctext(0, 320, 216, L[(tries == 0) and S_PERFECT or S_CLEAN])
-                    else text(0, num(0, 362, 180, T1.pieces), 180, L[S_USED]) end
+                    if exp then ctext(0, 320, 211, L[(tries == 0) and S_PERFECT or S_CLEAN])
+                    else text(0, num(0, 362, 176, T1.pieces), 176, L[S_USED]) end
                     tint(C_GOLD)
-                    if pulse > 40 then ctext(0, 320, 233, L[S_F_NEXTLEVEL]) end
+                    if pulse > 40 then ctext(0, 320, 238, L[S_F_NEXTLEVEL]) end
                     plain()
                     if t > 80 and (p.a == 1 or DEV_BOT ~= 0) then frame(); return f end
                     if t > 80 and p.b == 1 then frame(); return 0 end
                 else
-                    panelcur = pick(176, L[S_TRYAGAIN], L[S_LEVELSELECT], nil, panelcur)
+                    panelcur = pick(180, L[S_TRYAGAIN], L[S_LEVELSELECT], nil, panelcur)
                     if p.a == 1 or DEV_BOT ~= 0 then
                         if panelcur == 2 then frame(); return 0 end
                         tries = tries + 1
@@ -718,6 +738,7 @@ function duelsetup()
         plain()
         frame()
         if p.a == 1 or p.st == 1 then
+            eat()
             play_duel(v, 0, foe - 1, false)
             clearfx()
             play(SONG_TITLE)
@@ -995,7 +1016,7 @@ function titlescreen()
         if p.a == 1 or p.st == 1 then
             synth.sfx(snd.pick)
             idle = 1
-            PX[1].a = 2
+            eat()
             if m_cur == 1 then levels()
             elseif m_cur == 2 then tutorial(); clearfx(); play(SONG_TITLE)
             elseif m_cur == 3 then play_endless(); if savedirty then save_card() end; clearfx(); play(SONG_TITLE)

@@ -59,14 +59,15 @@ memory card).
 
 ## Build
 
-    make          # bin/hullabahue.v32
+    make          # bin/HULLABAHUE.v32
     make plain    # bin/hullabahue-plain.v32, without v32opt
 
 Needs v32lua 20261219-dev or newer (the soft waves `epiano` to `choir` of
 V32SYNTH,  and  `cond  and  x  or  y` with  a  float  in  integer  mode),
-`png2vircon`,  `packrom`  and  `assemble`  (or  `make  ASSEMBLER=v32as`);
-`make` also needs v32opt 20261214-dev or newer, which takes a few minutes
-on this program. The textures, texts, songs and boards are already made.
+`png2vircon`, `packrom` and `v32as` (the stock `assemble` refuses the
+accented letters of the texts, which are characters 1 to 31); `make` also
+needs v32opt 20261214-dev or newer, which takes a few minutes on this
+program. The textures, texts, songs and boards are already made.
 
 ## Change it
 
