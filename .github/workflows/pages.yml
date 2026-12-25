@@ -1,0 +1,37 @@
+name: Pages
+
+# The game at https://OWNER.github.io/HULLABAHUE/ : web/index.html, the committed cartridge and the title picture. Nothing is compiled. The emulator is
+# https://OWNER.github.io/v32emu/embed.js, which v32emu's own Pages workflow publishes.
+# Once, in this repository's Settings, Pages: Source: GitHub Actions.
+on:
+  push:
+    branches: [main]
+    paths: ['web/**', 'bin/HULLABAHUE.v32', 'screenshots/title.png', '.github/workflows/pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - run: |
+          mkdir site
+          cp web/* bin/HULLABAHUE.v32 screenshots/title.png site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

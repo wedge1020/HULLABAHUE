@@ -1,6 +1,8 @@
 # HULLABAHUE
 
-![The title screen: HULLABAHUE in rainbow letters above the menu](screenshots/title.png)
+[![The title screen: HULLABAHUE in rainbow letters above the menu](screenshots/title.png)](https://wedge1020.github.io/HULLABAHUE/)
+
+**[Play it in your browser](https://wedge1020.github.io/HULLABAHUE/)**, with nothing to install.
 
 A  falling-pair color  game for  the [Vircon32](https://www.vircon32.com)
 fantasy console, written in Lua with  v32lua, music by V32SYNTH. Pairs of
