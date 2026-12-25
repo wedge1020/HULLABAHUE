@@ -1,12 +1,12 @@
 name: Pages
 
-# The game at https://OWNER.github.io/HULLABAHUE/ : web/index.html, the committed cartridge and the title picture. Nothing is compiled. The emulator is
+# The game at https://OWNER.github.io/HULLABAHUE/ : web/index.html, the committed cartridge and two pictures: the title (for links to the page) and a level (behind the Play button). Nothing is compiled. The emulator is
 # https://OWNER.github.io/v32emu/embed.js, which v32emu's own Pages workflow publishes.
 # Once, in this repository's Settings, Pages: Source: GitHub Actions.
 on:
   push:
     branches: [main]
-    paths: ['web/**', 'bin/HULLABAHUE.v32', 'screenshots/title.png', '.github/workflows/pages.yml']
+    paths: ['web/**', 'bin/HULLABAHUE.v32', 'screenshots/title.png', 'screenshots/level.png', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -28,7 +28,7 @@ jobs:
       - uses: actions/checkout@v6
       - run: |
           mkdir site
-          cp web/* bin/HULLABAHUE.v32 screenshots/title.png site/
+          cp web/* bin/HULLABAHUE.v32 screenshots/title.png screenshots/level.png site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
